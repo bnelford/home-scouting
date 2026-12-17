@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A free, offline, single-file tracker for families teaching a Cub Scout to Eagle Scout equivalent path at home.">
+<title>Home Scouting Tracker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛺</text></svg>">
+<style>
+  :root {
+    --scout-green: #004B23;
+    --scout-green-2: #006633;
+    --scout-khaki: #C4A35A;
+    --scout-red: #9B1D20;
+    --scout-tan: #F5F0E6;
+    --scout-dark: #1a1a1a;
+    --page: #f8f5ef;
+    --card: #ffffff;
+    --card-alt: #faf8f3;
+    --border: #c9b896;
+    --muted: #555;
+    --bar-h: 92px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.55; color: var(--scout-dark); background: var(--page); margin: 0; }
+  header { background: linear-gradient(135deg, var(--scout-green), var(--scout-green-2)); color: white; padding: 1.5rem 1rem; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+  header h1 { margin: 0 0 0.3rem; font-size: 1.7rem; }
+  header p { margin: 0; opacity: 0.95; }
+  #header-names { margin-top: 0.4rem; font-weight: 600; letter-spacing: 0.02em; }
+
+  /* ---------- Sticky bar: nav + toolbar ---------- */
+  .bar { position: sticky; top: 0; z-index: 100; background: var(--scout-tan); border-bottom: 3px solid var(--scout-khaki); }
+  nav#mainNav { display: flex; flex-wrap: wrap; gap: 0.2rem; justify-content: center; padding: 0.4rem 1rem 0.2rem; }
+  nav#mainNav a { color: var(--scout-green); text-decoration: none; font-weight: 600; padding: 0.25rem 0.55rem; border-radius: 4px; font-size: 0.85rem; white-space: nowrap; }
+  nav#mainNav a:hover { background: var(--scout-khaki); color: white; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; padding: 0.25rem 1rem 0.45rem; max-width: 1200px; margin: 0 auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+  .chips-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-right: 0.15rem; }
+  .chip { --c: #888; display: inline-flex; align-items: center; gap: 0.35rem; border: 2px solid var(--c); background: white; color: var(--scout-dark); border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+  .chip .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c); }
+  .chip.off { opacity: 0.45; border-style: dashed; }
+  .chip.off .dot { background: transparent; border: 1px solid var(--c); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+  .save-status { font-size: 0.78rem; color: var(--muted); margin-right: 0.3rem; }
+  .save-status.warn { color: var(--scout-red); font-weight: 600; }
+
+  button { font: inherit; }
+  .btn { background: white; color: var(--scout-green); border: 1px solid var(--scout-green); padding: 0.25rem 0.7rem; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
+  .btn:hover { background: #eef6f0; }
+  .btn.primary, .print-btn { background: var(--scout-green); color: white; border-color: var(--scout-green); }
+  .btn.primary:hover, .print-btn:hover { background: var(--scout-green-2); }
+  .btn.danger { color: var(--scout-red); border-color: var(--scout-red); }
+  .btn.danger:hover { background: #fbeeee; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .print-btn { border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-weight: 600; margin: 0.5rem 0; }
+  .icon-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 0.1rem 0.35rem; border-radius: 4px; }
+  .icon-btn:hover { color: var(--scout-red); background: #fbeeee; }
+  :focus-visible { outline: 3px solid var(--scout-khaki); outline-offset: 1px; }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 1.8rem; padding: 1.4rem 1.6rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); scroll-margin-top: calc(var(--bar-h) + 12px); }
+  .rank { scroll-margin-top: calc(var(--bar-h) + 12px); }
+  h2 { color: var(--scout-green); border-bottom: 3px solid var(--scout-khaki); padding-bottom: 0.4rem; margin-top: 0; font-size: 1.5rem; }
+  h3 { color: var(--scout-red); margin: 1.4rem 0 0.6rem; font-size: 1.2rem; }
+  h4 { color: var(--scout-green); margin: 1rem 0 0.4rem; }
+  .intro { font-size: 1.05rem; }
+  .note { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+  .empty { color: var(--muted); font-style: italic; }
+  .badge { display: inline-block; background: var(--scout-khaki); color: #222; padding: 0.1rem 0.4rem; border-radius: 3px; font-size: 0.75rem; font-weight: 600; margin-right: 0.2rem; }
+  ul { padding-left: 1.3rem; } li { margin-bottom: 0.2rem; }
+  a { color: #0056b3; } a:hover { text-decoration: underline; }
+  .phase-overview { background: #f0fdf4; border-left: 4px solid var(--scout-green); padding: 0.6rem 1rem; margin: 1.4rem 0 0.5rem; border-radius: 0 4px 4px 0; }
+  .phase-overview h3 { margin: 0 0 0.2rem; }
+  .phase-overview p { margin: 0; }
+  .ages { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  /* ---------- Tables ---------- */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.6rem 0 1.2rem; border: 1px solid var(--border); border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .table-wrap table { margin: 0; }
+  th, td { border: 1px solid var(--border); padding: 0.35rem 0.45rem; text-align: left; vertical-align: top; }
+  .table-wrap tr > :first-child { border-left: none; }
+  .table-wrap tr > :last-child { border-right: none; }
+  .table-wrap thead tr:first-child > * { border-top: none; }
+  .table-wrap tbody tr:last-child > * { border-bottom: none; }
+  thead th { background: var(--scout-green); color: white; font-weight: 600; }
+  tbody tr:nth-child(even) { background: #faf8f3; }
+  tbody th { font-weight: 400; }
+  .req-col { min-width: 220px; width: 34%; position: sticky; left: 0; z-index: 1; background: white; }
+  tbody tr:nth-child(even) .req-col { background: #faf8f3; }
+  thead .req-col { background: var(--scout-green); }
+  .req-text { display: block; font-weight: 600; }
+  .detail { display: block; font-size: 0.8rem; color: var(--muted); }
+  .s-col { --c: #888; min-width: 150px; border-bottom: 4px solid var(--c); }
+  .s-col .count { display: block; font-size: 0.72rem; font-weight: 400; opacity: 0.9; }
+  .s-col .count.done::after { content: " ✓"; font-weight: 700; }
+  .cell-row { display: flex; gap: 0.35rem; align-items: center; }
+  .cell input[type="text"] { margin-top: 0.25rem; }
+  .signoff th, .signoff td { background: var(--scout-tan) !important; }
+  input[type="text"], input[type="date"], input[type="number"], textarea, select { width: 100%; padding: 0.25rem 0.35rem; border: 1px solid #bbb; border-radius: 3px; font: inherit; font-size: 0.82rem; background: white; color: inherit; }
+  .cell-row input[type="date"] { width: auto; min-width: 0; flex: 1; }
+  input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--scout-green); flex: none; cursor: pointer; }
+  textarea { min-height: 40px; resize: vertical; }
+
+  /* ---------- Scout cards ---------- */
+  .scout-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0 0.6rem; }
+  .scout-card { --c: #888; border: 2px solid var(--border); border-left: 6px solid var(--c); border-radius: 8px; padding: 0.8rem; background: var(--card-alt); }
+  .scout-card-top { display: flex; gap: 0.4rem; align-items: center; margin-bottom: 0.4rem; }
+  .scout-card .scout-name { font-size: 1.05rem; font-weight: 700; border: none; border-bottom: 2px solid var(--c); border-radius: 0; background: transparent; padding: 0.2rem 0.1rem; }
+  .swatch { width: 2rem; height: 2rem; padding: 0; border: none; background: none; cursor: pointer; flex: none; }
+  .field { display: block; margin: 0.4rem 0; }
+  .field > span { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .age { margin: 0.3rem 0 0; font-weight: 600; }
+  .track { margin: 0.2rem 0 0.4rem; font-size: 0.85rem; background: var(--scout-khaki); padding: 0.25rem 0.5rem; border-radius: 4px; }
+  .track:empty { display: none; }
+
+  /* ---------- Progress dashboard ---------- */
+  .progress { --c: var(--scout-green); position: relative; height: 1.25rem; background: #ece6d8; border-radius: 4px; overflow: hidden; min-width: 110px; }
+  .progress .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--c); opacity: 0.85; transition: width 0.25s; }
+  .progress .lbl { position: relative; display: block; text-align: center; font-size: 0.72rem; font-weight: 600; line-height: 1.25rem; color: var(--scout-dark); }
+  .progress.complete .lbl::after { content: " ✓"; }
+  .progress.started .lbl { text-shadow: 0 0 3px white, 0 0 3px white; }
+
+  .panel { background: var(--scout-tan); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem 1rem; margin: 1rem 0; }
+  .panel p { margin: 0.2rem 0 0.6rem; }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .reflection-box { background: #fefce8; border: 1px solid var(--scout-khaki); border-radius: 8px; padding: 0.6rem 1rem; margin: 0.8rem 0; }
+  .reflection-box > summary { cursor: pointer; font-weight: 600; color: var(--scout-green); padding: 0.2rem 0; }
+  .reflection-box textarea { min-height: 50px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.6rem; margin: 0.6rem 0; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.6rem 0; }
+  .tab { --c: #888; border: 2px solid var(--c); background: white; border-radius: 999px; padding: 0.15rem 0.8rem; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+  .tab[aria-selected="true"] { background: var(--c); color: white; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 0 1rem 2rem; }
+
+  /* ---------- Guided tour ---------- */
+  #tour { position: fixed; inset: 0; z-index: 1000; pointer-events: none; }
+  #tour[hidden] { display: none; }
+  #tourSpot { position: fixed; border-radius: 8px; box-shadow: 0 0 0 200vmax rgba(0,0,0,0.55); outline: 3px solid var(--scout-khaki); transition: top 0.2s, left 0.2s, width 0.2s, height 0.2s; }
+  #tourPop { position: fixed; pointer-events: auto; width: min(360px, calc(100vw - 32px)); background: white; border-radius: 10px; padding: 1rem 1.1rem 0.9rem; box-shadow: 0 10px 30px rgba(0,0,0,0.35); border-top: 5px solid var(--scout-green); }
+  #tourPop h2 { font-size: 1.15rem; border: none; padding: 0; margin: 0 0 0.4rem; }
+  #tourPop p { margin: 0 0 0.5rem; font-size: 0.92rem; }
+  .tour-count { font-size: 0.75rem !important; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.2rem !important; }
+  .tour-actions { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.6rem; }
+  .tour-actions .spacer { flex: 1; }
+  .link-btn { background: none; border: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 0.82rem; padding: 0; }
+
+  @media (max-width: 700px) {
+    :root { --bar-h: 120px; }
+    header h1 { font-size: 1.35rem; }
+    section { padding: 1rem; }
+    nav#mainNav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+    .toolbar { padding: 0.2rem 0.6rem 0.4rem; }
+    .req-col { min-width: 170px; }
+  }
+  @media print {
+    .bar, .no-print, #tour, .icon-btn, .print-btn, .btn { display: none !important; }
+    body { background: white; }
+    section { break-inside: auto; box-shadow: none; border: none; padding: 0; }
+    .rank { break-inside: avoid; }
+    .table-wrap { overflow: visible; border: none; }
+    .req-col { position: static; }
+    input, textarea, select { border: none !important; background: transparent !important; }
+    textarea { resize: none; }
+  }
+</style>
+<style id="hiddenScouts"></style>
+</head>
+<body>
+
+<header>
+  <h1>Home Scouting Tracker</h1>
+  <p>Cub Scout → Webelos → Scouts BSA → Eagle equivalent · Parent-led instruction</p>
+  <p id="header-names"></p>
+</header>
+
+<div class="bar" id="bar">
+  <nav id="mainNav" aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#foundations">Foundations</a>
+    <a href="#cub">Cub Phase</a>
+    <a href="#scout-ranks">Scout–First Class</a>
+    <a href="#star-life">Star &amp; Life</a>
+    <a href="#eagle">Eagle</a>
+    <a href="#project">Eagle Project</a>
+    <a href="#character">Reflections</a>
+    <a href="#implementation">Guidance</a>
+    <a href="#courts">Courts of Honor</a>
+    <a href="#resources">Resources</a>
+  </nav>
+  <div class="toolbar">
+    <div class="chips" id="scoutChips" aria-label="Show or hide scouts"></div>
+    <div class="actions">
+      <span class="save-status" id="saveStatus" role="status" aria-live="polite"></span>
+      <button type="button" class="btn" id="tourBtn" data-action="tour">Tour</button>
+      <button type="button" class="btn" id="backupBtn" data-action="export">Back up</button>
+      <button type="button" class="btn primary" id="printBtn" data-action="print">Print</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ========== OVERVIEW ========== -->
+<section id="overview">
+  <h2>Overview</h2>
+  <p class="intro">Track each scout's progress through the full path. The same requirements apply to everyone — but each scout works at their own pace. Sign off only when a requirement is solidly demonstrated.</p>
+
+  <h3>Your Scouts</h3>
+  <p class="note">Add each scout, then use the name chips in the bar above to show or hide their column in every table.</p>
+  <div class="scout-grid" id="scoutCards"></div>
+  <button type="button" class="btn primary" id="addScoutBtn" data-action="add-scout">+ Add scout</button>
+
+  <h3>Progress Dashboard</h3>
+  <div class="table-wrap" id="dashboard"></div>
+
+  <h3>Running Totals</h3>
+  <p class="note">Nights camped, miles, and service hours accumulate across every rank — keep the running count here.</p>
+  <div class="table-wrap" id="totals"></div>
+
+  <div class="panel" id="dataPanel">
+    <h4 style="margin-top:0">Your data</h4>
+    <p>Everything saves automatically in <strong>this browser on this device</strong> — nothing is uploaded anywhere. Clearing browser data, switching browsers, or moving this file can make it disappear, so download a backup now and then. <span id="backupNote"></span></p>
+    <div class="row-actions">
+      <button type="button" class="btn primary" data-action="export">Download backup</button>
+      <button type="button" class="btn" data-action="import">Restore from backup…</button>
+      <button type="button" class="btn danger" data-action="reset">Start over</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </div>
+
+  <h3>Starting Late? Gap Analysis by Starting Age</h3>
+  <p class="intro">Starting at an older age means skill gaps from skipped phases. The course adapts: <strong>all scouts work Foundations together</strong>, older scouts do a compressed "Bridge" covering the essential skills they missed, and peer teaching reinforces learning for everyone. Emphasize real competence over checking boxes. Don't rush — consolidate before advancing.</p>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th style="width:14%">Starting age</th><th style="width:18%">Typical target</th><th style="width:34%">Key gaps (skills missed)</th><th>Bridge plan</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Up to ~7</strong></td>
+        <td>Lion / Tiger → Wolf</td>
+        <td>None — starting at the natural time</td>
+        <td>Proceed normally. Work through each rank equivalent at the natural pace. Family adventures are the foundation.</td>
+      </tr>
+      <tr>
+        <td><strong>~8–10</strong></td>
+        <td>Arrow of Light → Scout</td>
+        <td>Earlier Cub phases: basic knots, campfire cooking, flag ceremonies, map/compass intro, first aid basics, community service, nature identification, buddy/lost protocols, fitness tracking</td>
+        <td><strong>Compressed Bridge:</strong> Cover Foundations + key Cub skills (knots, first aid, cooking help, flag ceremony, map intro) <em>while</em> working Arrow of Light. Teach younger siblings skills as you learn them. Target Scout rank within 6 months of starting.</td>
+      </tr>
+      <tr>
+        <td><strong>~11–13</strong></td>
+        <td>Scout → First Class</td>
+        <td>Everything from Lion through Webelos: Oath/Law depth, knots, knife safety, campout skills, first aid, navigation basics, fitness, flag ceremony, community service, Outdoor Code</td>
+        <td><strong>Foundation Bridge:</strong> Complete the Foundations checklist immediately. Learn all knots, knife safety, first aid, Outdoor Code. Work Scout → Tenderfoot simultaneously. Target First Class within 12–18 months. Use peer teaching with younger scouts to reinforce.</td>
+      </tr>
+      <tr>
+        <td><strong>~14+</strong></td>
+        <td>Star → Life → Eagle</td>
+        <td>Entire trail: all Cub phases, Scout ranks through First Class, Star leadership/service, merit breadth, first aid mastery, citizenship, communication, cooking, fitness, emergency preparedness, environmental science, personal management, camping nights</td>
+        <td><strong>Accelerated Master Plan:</strong> Complete Foundations + all Scout ranks through First Class as a priority bridge. Then move to Star/Life. Focus on Eagle-required merit areas first. Leadership positions and service hours accumulate concurrently. The Eagle project is non-negotiable. Timeline: 2–3 years is realistic.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Catch-Up Strategies</h3>
+  <ul>
+    <li><strong>Everyone together for Foundations</strong> — Oath/Law, sign/salute, first-aid kit, pocketknife safety, personal safety, duty to God. Every scout starts here at the same time.</li>
+    <li><strong>Peer teaching</strong> — Older scouts teach younger ones. Teaching cements knowledge and builds leadership: your oldest teaches knots to your youngest; a middle scout teaches fire safety.</li>
+    <li><strong>Family outings serve multiple purposes</strong> — One campout can cover a young scout's outdoor adventure, an older scout's campout requirement, and another's hiking requirement.</li>
+    <li><strong>Prioritize by impact</strong> — For older scouts, first aid, outdoor skills, fitness, and cooking matter more than earning every elective. Build competence first, breadth second.</li>
+    <li><strong>Don't skip character</strong> — Reflection on the Oath and Law, service projects, and duty-to-God discussions are constant. Older scouts can lead these discussions for the whole family.</li>
+    <li><strong>Adjust pacing</strong> — A 14-year-old starting fresh may need 2–3 years to reach Eagle; a 12-year-old may need 12–18 months to reach First Class. Neither is slow — this is real mastery.</li>
+    <li><strong>Use the overlap</strong> — First aid, camping, fitness, and citizenship appear across phases. Once a scout has learned first aid, they don't re-learn it for the next rank.</li>
+  </ul>
+
+  <h3>Recommended First 30 Days</h3>
+  <ul>
+    <li>Set up your scouts above (names, birthdates, gaps, and a bridge plan)</li>
+    <li>Complete the Foundations checklist together (Oath/Law, sign/salute, first-aid kit, pocketknife safety, personal safety)</li>
+    <li>First family campout (backyard or local park) — everyone participates at their level</li>
+    <li>Oldest scouts begin learning the 6 basic knots (square, two half-hitches, taut-line, clove hitch, bowline, figure-8)</li>
+    <li>Scouts working toward Scout/Tenderfoot begin first-aid basics (cuts, blisters, burns, choking)</li>
+    <li>Arrow of Light–age scouts begin nature identification walks</li>
+    <li>Youngest scouts begin nature exploration and basic safety rules</li>
+    <li>Family discussion of duty to God / reverence</li>
+    <li>First "Scoutmaster conference" with each scout (one-on-one conversation about goals and expectations)</li>
+  </ul>
+</section>
+
+<!-- ========== FOUNDATIONS ========== -->
+<section id="foundations">
+  <h2>Core Foundations (Do First — Revisit Often)</h2>
+  <p class="intro">These run through every phase. Mastery is expected before advancing far. All scouts work through these together as a family.</p>
+  <p><strong>Core principle:</strong> Competence + Character + Leadership + Service. The Oath and Law are the operating system, not decoration.</p>
+  <div data-section="foundations"></div>
+</section>
+
+<!-- ========== CUB PHASE ========== -->
+<section id="cub">
+  <h2>Cub Scout Phase (Grades K–5 / Ages ~5–11)</h2>
+  <p class="intro">Each rank equivalent requires <strong>6 required adventures</strong> (one in each focus area) + <strong>2 electives</strong>. Focus areas: Character/Leadership, Outdoors, Personal Fitness, Citizenship, Safety/First Aid, Family/Reverence. Complete as a family. Emphasize fun, exploration, and adult partnership early; increase independence later.</p>
+  <div data-section="cub"></div>
+  <p class="note"><strong>SAFE Checklist reminder:</strong> Safety-Awareness, First-Aid, Emergency-planning, Communications — review before every outing.</p>
+</section>
+
+<!-- ========== SCOUT TO FIRST CLASS ========== -->
+<section id="scout-ranks">
+  <h2>Scouts BSA Skill Ranks (Scout → First Class)</h2>
+  <p class="intro">Requirements may be worked on simultaneously but ranks are earned in sequence. Emphasize demonstration and teaching others. Log nights camped and miles in Running Totals. Scouts can overlap where sensible.</p>
+  <div data-section="scout-ranks"></div>
+</section>
+
+<!-- ========== STAR & LIFE ========== -->
+<section id="star-life">
+  <h2>Star &amp; Life Equivalents — Leadership + Breadth</h2>
+  <p class="intro">Shift to sustained activity, positions of responsibility, service hours, and broad knowledge (merit-badge equivalents). Star: active 4 months as First Class. Life: active 6 months as Star.</p>
+  <div data-section="star-life"></div>
+</section>
+
+<!-- ========== EAGLE ========== -->
+<section id="eagle">
+  <h2>Eagle Scout Equivalent</h2>
+  <p class="intro">Active 6 months as Life equivalent. Total of 21 merit-badge equivalents (14 core required + 7 electives). 6 months leadership. Major leadership service project. Conference, formal review (with other adults if possible), statement of ambitions and life purpose + list of positions held.</p>
+  <div data-section="eagle"></div>
+</section>
+
+<!-- ========== EAGLE PROJECT ========== -->
+<section id="project">
+  <h2>Eagle Leadership Service Project</h2>
+  <p class="intro"><strong>This is the non-negotiable capstone.</strong> The scout plans, develops, and gives leadership to others in a project that helps a religious institution, school, or community (not Scouting itself). Real scope required: identify need → written proposal → approvals → execute while leading others → document with before/after, hours, photos, lessons learned, final report.</p>
+  <p class="note">Pick a scout to see and edit their project. A stage counts as done once it has a date.</p>
+  <div class="tabs" id="projectTabs" role="tablist" aria-label="Scout"></div>
+  <div class="table-wrap" id="projectTable"></div>
+  <p class="note">Typical successful projects involve dozens of hours of leadership and work with tangible, lasting benefit (build something, organize an ongoing program, major restoration, educational campaign, etc.).</p>
+</section>
+
+<!-- ========== CHARACTER REFLECTION ========== -->
+<section id="character">
+  <h2>Character Constant — Oath &amp; Law Reflections</h2>
+  <p class="intro">Every activity ends with reflection on how the Oath and Law were applied. Service is habitual, not just required hours. Leadership means responsibility for results and people, not a title. Add a reflection after each rank equivalent and periodically throughout the journey.</p>
+  <p><strong>The 12 Points of the Scout Law:</strong> Trustworthy, Loyal, Helpful, Friendly, Courteous, Kind, Obedient, Cheerful, Thrifty, Brave, Clean, Reverent</p>
+  <button type="button" class="btn primary" data-action="add-reflection">+ New reflection</button>
+  <div id="reflectionList"></div>
+</section>
+
+<!-- ========== IMPLEMENTATION ========== -->
+<section id="implementation">
+  <h2>Implementation Guidance</h2>
+
+  <h3>Pacing</h3>
+  <ul>
+    <li><strong>Cub phase:</strong> Roughly school-year aligned. One rank per year is ideal but flexible. For scouts starting late: compress earlier phases into a "Bridge" while working the current rank.</li>
+    <li><strong>Scouts BSA skill ranks (Scout → First Class):</strong> Ideally within 12–18 months of starting that phase. For scouts starting late: learn knots, first aid, and the Outdoor Code in the first 30 days to accelerate.</li>
+    <li><strong>Higher ranks (Star → Eagle):</strong> Take years of consistent effort. Do not rush. Fitness and camping nights accumulate over time. A 14-year-old starting fresh realistically needs 2–3 years.</li>
+    <li><strong>Overlap:</strong> Scouts can work on overlapping ranks simultaneously where sensible. First Class and Star requirements overlap significantly — leverage it.</li>
+    <li><strong>Starting late is okay:</strong> See the <a href="#overview">Gap Analysis</a> in the Overview. The course is designed for adaptation — real competence over checking boxes.</li>
+  </ul>
+
+  <h3>Safety and Realism</h3>
+  <ul>
+    <li>Age-appropriate supervision at all times</li>
+    <li>Two-deep adult presence on outings when possible</li>
+    <li>Medical forms/permissions on file</li>
+    <li>Weather/gear readiness — teach risk assessment explicitly</li>
+    <li>SAFE Checklist before every outing: Safety-Awareness, First-Aid, Emergency-planning, Communications</li>
+    <li>Knife/tool safety is non-negotiable — no tool use without explicit instruction and supervision</li>
+  </ul>
+
+  <h3>Tracking and Motivation</h3>
+  <ul>
+    <li>Keep this tracker current — checkboxes, dates, sign-offs, and notes save automatically. Download a backup regularly.</li>
+    <li>Keep a physical binder: photos, maps, meal plans, service logs, project workbook pages, reflection essays</li>
+    <li>Hold "Scoutmaster conferences" — scheduled one-on-one discussions about progress and goals</li>
+    <li>Family <a href="#courts">Courts of Honor</a> for recognition</li>
+    <li>Optional "palms" or special recognition for extra work beyond rank requirements</li>
+    <li>Track cumulative totals in <a href="#totals">Running Totals</a>: nights camped, miles hiked, service hours</li>
+  </ul>
+
+  <h3>Adapting for Several Scouts</h3>
+  <ul>
+    <li>Scouts teach each other — older scouts instruct younger ones on skills</li>
+    <li>Group activities where possible (campouts, service projects, hikes)</li>
+    <li>Individual challenges where appropriate (each scout on their own rank ladder)</li>
+    <li>Scale for interests: electives can differ per scout</li>
+    <li>Urban vs rural adjustments: adapt outdoor activities to your local environment</li>
+    <li>Special needs: modify requirements as needed — the spirit matters more than the letter</li>
+  </ul>
+</section>
+
+<!-- ========== COURTS OF HONOR ========== -->
+<section id="courts">
+  <h2>Family Courts of Honor</h2>
+  <p class="intro">Hold a family ceremony when a rank equivalent is completed. Simple, meaningful, and memorable — these are the moments scouts will remember.</p>
+  <h3>Plan the Next Court of Honor</h3>
+  <div class="table-wrap" id="courtPlan"></div>
+  <h3>Court of Honor Log</h3>
+  <button type="button" class="btn primary" data-action="add-court">+ Add entry</button>
+  <div class="table-wrap" id="courtLog"></div>
+</section>
+
+<!-- ========== RESOURCES ========== -->
+<section id="resources">
+  <h2>Resources &amp; Further Detail</h2>
+  <p>These links point to official or high-quality public sources for deeper requirements, skill videos, and reference material.</p>
+
+  <h3>Official / Reference</h3>
+  <ul>
+    <li><a href="https://www.scouting.org/" target="_blank" rel="noopener">Scouting America (BSA) official site</a> — program overviews</li>
+    <li><a href="https://www.scouting.org/programs/scouts-bsa/" target="_blank" rel="noopener">Scouts BSA program page</a></li>
+    <li><a href="https://www.scouting.org/programs/cub-scouts/" target="_blank" rel="noopener">Cub Scouts program page</a></li>
+    <li><a href="https://www.scouting.org/skills/merit-badges/" target="_blank" rel="noopener">Merit Badge list &amp; requirements</a> (for detailed content of each area)</li>
+    <li><a href="https://www.scouting.org/skills/merit-badges/eagle-required/" target="_blank" rel="noopener">Eagle-required merit badges</a> — the current official list</li>
+    <li><a href="https://www.scouting.org/outdoor-programs/leave-no-trace/" target="_blank" rel="noopener">Leave No Trace</a></li>
+  </ul>
+
+  <h3>Skill &amp; Requirement Help</h3>
+  <ul>
+    <li><a href="https://www.boyscouttrail.com/" target="_blank" rel="noopener">Boy Scout Trail</a> — practical activity ideas and requirement breakdowns</li>
+    <li><a href="https://scoutermom.com/" target="_blank" rel="noopener">Scouter Mom</a> — rank and merit badge helps, printables</li>
+    <li><a href="https://www.usscouts.org/" target="_blank" rel="noopener">U.S. Scouting Service Project</a> — extensive advancement resources</li>
+    <li>YouTube: search "Scout knots", "Tenderfoot first aid", "Leave No Trace", "map and compass orienteering" for visual demos</li>
+    <li>Local library or used bookstores for older Scout handbooks (excellent practical content)</li>
+    <li>Local parks for practice; the library for citizenship and environment reading</li>
+  </ul>
+
+  <h3>Safety &amp; First Aid</h3>
+  <ul>
+    <li>American Red Cross or equivalent first-aid/CPR courses (highly recommended)</li>
+    <li>Age-appropriate personal safety discussions (use current public parenting resources)</li>
+  </ul>
+
+  <h3>Tracking Tips</h3>
+  <ul>
+    <li>Print this page or save as PDF after filling in key fields. Hide other scouts with the chips first to print a single scout's record.</li>
+    <li>Download a backup file regularly and keep it somewhere safe (cloud drive, email to yourself).</li>
+    <li>To track on a second device, download a backup on one and restore it on the other.</li>
+  </ul>
+</section>
+
+<section style="text-align:center;">
+  <button type="button" class="print-btn" data-action="print">Print / Save Full Tracker as PDF</button>
+  <p class="note">This tracker is a single self-contained file and works offline. Competence • Character • Leadership • Service</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Home Scouting Tracker — Cub to Eagle Equivalent<br>
+  Designed for deliberate, high-standard, parent-led instruction.<br>
+  Competence • Character • Leadership • Service</p>
+  <p style="font-size:0.8rem; margin-top:0.8rem;">This is an independent educational tool and is not affiliated with, endorsed by, or official material of Scouting America / Boy Scouts of America.</p>
+</footer>
+
+<!-- ========== GUIDED TOUR ========== -->
+<div id="tour" hidden>
+  <div id="tourSpot"></div>
+  <div id="tourPop" role="dialog" aria-labelledby="tourTitle" aria-describedby="tourBody">
+    <p class="tour-count" id="tourCount"></p>
+    <h2 id="tourTitle"></h2>
+    <div id="tourBody"></div>
+    <div class="tour-actions">
+      <button type="button" class="link-btn" data-action="tour-skip">Skip tour</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="tourBack" data-action="tour-back">Back</button>
+      <button type="button" class="btn primary" id="tourNext" data-action="tour-next">Next</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   CURRICULUM
+   Edit this to customize the requirements. Each section maps to a
+   <div data-section="..."> on the page; each rank renders as one table.
+
+   rank: { id, name, short, ages?, badge?, blurb?, note?, reqs: [...] }
+   req:  { id, text, detail?, input? }
+     - detail: smaller description shown under the requirement
+     - input:  adds a per-scout text box (value is its placeholder)
+
+   IDs are how saved progress is matched to requirements. You can reword
+   `text` freely, but changing or removing an `id` orphans saved
+   checkmarks for that row.
+   ===================================================================== */
+const CURRICULUM = [
+  { section: 'foundations', ranks: [
+    { id: 'foundations', name: 'Shared Requirements — All Scouts', short: 'Foundations', reqs: [
+      { id: 'oath', text: 'Scout Oath — memorize + explain meaning in own words' },
+      { id: 'law', text: 'Scout Law (all 12 points) — memorize + explain each' },
+      { id: 'motto', text: 'Motto "Be Prepared" + Slogan "Do a Good Turn Daily"' },
+      { id: 'outdoor', text: 'Outdoor Code + Leave No Trace 7 Principles' },
+      { id: 'pledge', text: 'Pledge of Allegiance — memorize + explain meaning' },
+      { id: 'sign', text: 'Scout sign, salute, handshake — when & why used' },
+      { id: 'knife', text: 'Pocketknife safety & responsibility (age-appropriate)' },
+      { id: 'safety', text: 'Personal safety awareness (boundaries, buddy system, online risks)' },
+      { id: 'kit', text: 'Basic first-aid kit assembled & contents explained' },
+      { id: 'duty', text: 'Family discussion of duty to God / reverence (per your beliefs)' },
+    ]},
+  ]},
+
+  { section: 'cub', ranks: [
+    { id: 'lion', name: 'Lion / Tiger Equivalent', short: 'Lion / Tiger', ages: 'Grades K–1 · ages ~5–7', badge: 'Bobcat-style',
+      blurb: 'Learn den/pack basics, Oath/Law intro, sign/salute, get-to-know activities, code of conduct.', reqs: [
+      { id: 'character', text: 'Character / Bobcat-style', detail: 'Learn Oath/Law intro, sign/salute, get-to-know, simple code of conduct' },
+      { id: 'outdoors', text: 'Outdoors', detail: 'Short nature walks, backyard exploration, identify local plants/animals, help with tent/packing' },
+      { id: 'fitness', text: 'Personal Fitness', detail: 'Active games, basic healthy eating, fun movement' },
+      { id: 'citizenship', text: 'Citizenship', detail: 'Family/community helpers, flag respect, helping at home' },
+      { id: 'safety', text: 'Safety', detail: 'Personal safety rules, emergency numbers, stranger awareness' },
+      { id: 'family', text: 'Family / Reverence', detail: 'Family traditions, simple service, duty discussion' },
+      { id: 'elective1', text: 'Elective 1', detail: 'e.g. fishing, crafts, simple science, sports', input: 'Which elective?' },
+      { id: 'elective2', text: 'Elective 2', detail: 'Choose interest-based', input: 'Which elective?' },
+    ]},
+    { id: 'wolf', name: 'Wolf Equivalent', short: 'Wolf', ages: 'Grade 2 · ages ~7–8', badge: 'Paws on the Path equivalent',
+      blurb: 'More structured hikes, map intro, campouts with more responsibility, fitness tracking, citizenship projects, safety (buddy system, lost protocols), duty discussions. Add knot basics, fire safety awareness, simple cooking help.', reqs: [
+      { id: 'character', text: 'Character / Leadership', detail: 'Deeper Oath/Law, patrol/den spirit intro' },
+      { id: 'outdoors', text: 'Outdoors (Paws on the Path)', detail: 'Structured hikes, map intro, campout with more responsibility' },
+      { id: 'fitness', text: 'Personal Fitness', detail: 'Fitness tracking, active challenges' },
+      { id: 'citizenship', text: 'Citizenship', detail: 'Community clean-up or simple flag ceremony' },
+      { id: 'safety', text: 'Safety', detail: 'Buddy system, lost protocols, basic first aid awareness' },
+      { id: 'family', text: 'Family / Reverence', detail: 'Duty discussions, family service' },
+      { id: 'elective1', text: 'Elective 1', detail: 'e.g. knots, nature study, games', input: 'Which elective?' },
+      { id: 'elective2', text: 'Elective 2', input: 'Which elective?' },
+    ]},
+    { id: 'bear', name: 'Bear Equivalent', short: 'Bear', ages: 'Grade 3 · ages ~8–9', badge: 'Bear Claws style',
+      blurb: 'Increase independence: tool use (knife/saw/ax under close supervision), more advanced camping/cooking, nature identification, service projects with measurable impact, fitness challenges, citizenship. Safety includes first-aid basics and personal protection.', reqs: [
+      { id: 'character', text: 'Character / Leadership', detail: 'Increased independence, teaching younger siblings' },
+      { id: 'outdoors', text: 'Outdoors + Tools', detail: 'Knife/saw/ax under close supervision, advanced camping/cooking, nature ID' },
+      { id: 'fitness', text: 'Personal Fitness', detail: 'Challenges with measurable improvement' },
+      { id: 'citizenship', text: 'Citizenship', detail: 'Service project with measurable impact; local community awareness' },
+      { id: 'safety', text: 'Safety / First Aid', detail: 'Expanded first aid + personal protection' },
+      { id: 'family', text: 'Family / Reverence', detail: 'Deeper discussions + family project' },
+      { id: 'elective1', text: 'Elective 1', detail: 'e.g. building projects, fishing, science', input: 'Which elective?' },
+      { id: 'elective2', text: 'Elective 2', input: 'Which elective?' },
+    ]},
+    { id: 'webelos', name: 'Webelos Equivalent', short: 'Webelos', ages: 'Grade 4 · ages ~9–10', badge: 'Walkabout style',
+      blurb: 'Transition intensity: multi-mile hikes with planning and first-aid kit, overnight camping with more self-reliance, cooking over fire or stove, stronger fitness programs, community citizenship projects, first responder skills, deeper family/reverence discussions. Introduce patrol method concepts and leadership roles.', reqs: [
+      { id: 'character', text: 'Character / Leadership', detail: 'Patrol method concepts, leadership roles in family activities' },
+      { id: 'outdoors', text: 'Outdoors (Walkabout)', detail: 'Multi-mile planned hike with first-aid kit; overnight camping with self-reliance' },
+      { id: 'fitness', text: 'Personal Fitness', detail: 'Stronger program with tracking' },
+      { id: 'citizenship', text: 'Citizenship', detail: 'Community project' },
+      { id: 'safety', text: 'Safety / First Responder', detail: 'Basic first-aid skills demonstration' },
+      { id: 'family', text: 'Family / Reverence', detail: 'Deeper service and discussion' },
+      { id: 'elective1', text: 'Elective 1', detail: 'e.g. science, aquatics, arts, outdoor skills', input: 'Which elective?' },
+      { id: 'elective2', text: 'Elective 2', input: 'Which elective?' },
+    ]},
+    { id: 'aol', name: 'Arrow of Light Equivalent', short: 'Arrow of Light', ages: 'Grade 5 · ages ~10–11', badge: 'Outdoor Adventurer + Scouting Adventure',
+      blurb: 'Bridge to Scouts BSA: patrol method practice (name, flag, yell, leadership rotation), full overnight camping with packing and Leave No Trace, personal fitness tracking and improvement, citizenship (community/nation awareness), first aid expansion, duty to God/family service. Goal: ready to function as a junior Scout.', reqs: [
+      { id: 'character', text: 'Character / Bobcat + Patrol Method', detail: 'Patrol name/flag/yell, leadership rotation, code of conduct' },
+      { id: 'outdoors', text: 'Outdoors / Outdoor Adventurer', detail: 'Full overnight camping, packing lists, Leave No Trace application, Scout Basic Essentials' },
+      { id: 'fitness', text: 'Personal Fitness', detail: '14-day activity tracking + balanced camping meal' },
+      { id: 'citizenship', text: 'Citizenship', detail: 'Community / nation awareness project' },
+      { id: 'safety', text: 'Safety / First Aid', detail: 'Expanded first aid' },
+      { id: 'family', text: 'Family / Duty to God', detail: 'Service + deeper discussion' },
+      { id: 'elective1', text: 'Elective 1', detail: 'e.g. swimming, cycling, knife skills, nature', input: 'Which elective?' },
+      { id: 'elective2', text: 'Elective 2', input: 'Which elective?' },
+    ]},
+  ]},
+
+  { section: 'scout-ranks', ranks: [
+    { id: 'scout', name: 'Scout Rank Equivalent', short: 'Scout', reqs: [
+      { id: 'oath', text: 'Oath, Law, Motto, Slogan — memorize + explain meaning + Scout spirit examples' },
+      { id: 'sign', text: 'Scout sign, salute, handshake' },
+      { id: 'badge', text: 'Describe First Class badge parts & significance' },
+      { id: 'outdoor', text: 'Outdoor Code + Leave No Trace 7 Principles' },
+      { id: 'pledge', text: 'Pledge of Allegiance + meaning' },
+      { id: 'patrol', text: 'Explain patrol method & types of patrols' },
+      { id: 'patrolid', text: 'Patrol name, emblem, flag, yell (create if needed)' },
+      { id: 'knots', text: 'Square knot, two half-hitches, taut-line hitch + uses' },
+      { id: 'rope', text: 'Whip & fuse rope ends' },
+      { id: 'knife', text: 'Pocketknife safety' },
+      { id: 'safety', text: 'Personal safety exercises + videos discussion' },
+      { id: 'conference', text: 'Scoutmaster-style conference' },
+    ]},
+    { id: 'tenderfoot', name: 'Tenderfoot Rank Equivalent', short: 'Tenderfoot',
+      note: '30-day fitness improvement plan and demonstrated gains in push-ups, sit-ups/curl-ups, sit-and-reach, 1-mile walk/run.', reqs: [
+      { id: 'gear', text: 'Present packed gear for overnight; pack & carry correctly' },
+      { id: 'campout', text: 'Spend ≥1 night on campout in tent you helped pitch' },
+      { id: 'lnt', text: 'Demonstrate Outdoor Code & Leave No Trace on outings' },
+      { id: 'meal', text: 'Assist preparing one meal; explain shared responsibility & cleanup' },
+      { id: 'knots', text: 'Practical use of square knot, two half-hitches, taut-line' },
+      { id: 'tools', text: 'Proper care, sharpening & use of knife, saw, ax' },
+      { id: 'firstaid', text: 'First aid: cuts, blisters, burns, bites/stings, snakebite, nosebleed, frostbite/sunburn, choking' },
+      { id: 'plants', text: 'Identify local poisonous/hazardous plants + treatment' },
+      { id: 'kit', text: 'Assemble personal first-aid kit; explain each item' },
+      { id: 'buddy', text: 'Buddy system + what to do if lost + safe hiking rules' },
+      { id: 'fitness', text: 'Record baseline fitness (push-ups, sit-ups, sit-and-reach, 1-mile); 30-day plan; show improvement' },
+      { id: 'conference', text: 'Conference + review' },
+    ]},
+    { id: 'second', name: 'Second Class Rank Equivalent', short: 'Second Class',
+      note: '5 activities (≥3 outdoor, ≥2 overnight camping in tent you helped pitch). Physical activity: 30 min/day, 5 days/week for 4 weeks + goal setting.', reqs: [
+      { id: 'activities', text: '5 separate activities (≥3 outdoor, ≥2 overnight camping)' },
+      { id: 'map', text: 'Map & compass: orient map, 5 symbols, 5-mile hike (or bike) using them' },
+      { id: 'direction', text: 'Day/night direction finding without compass/electronics' },
+      { id: 'cook', text: 'Plan & cook a meal on campout' },
+      { id: 'flag', text: 'Wood tools practice; flag ceremony' },
+      { id: 'service', text: 'Service project (hours logged)' },
+      { id: 'wildlife', text: 'Wildlife identification' },
+      { id: 'firstaid', text: 'Expanded first aid + swimming/water safety basics if possible' },
+      { id: 'drugs', text: 'Drug/alcohol awareness discussion' },
+      { id: 'conference', text: 'Conference + review' },
+    ]},
+    { id: 'first', name: 'First Class Rank Equivalent', short: 'First Class',
+      note: '10 activities (≥6 outdoor, ≥3 overnight). By First Class, the scout should be a competent outdoor operator: pack, camp, cook, navigate, treat basic injuries, lead small tasks, and live the Oath and Law.', reqs: [
+      { id: 'activities', text: '10 separate activities (≥6 outdoor, ≥3 overnight)' },
+      { id: 'navigation', text: 'Advanced navigation / orienteering (GPS optional)' },
+      { id: 'weather', text: 'Weather knowledge' },
+      { id: 'firstaid', text: 'More advanced first aid & rescue techniques' },
+      { id: 'water', text: 'Canoe/kayak or equivalent water experience (if available)' },
+      { id: 'citizenship', text: 'Constitutional rights / citizenship discussion' },
+      { id: 'meals', text: 'Multiple meals cooked + menu planning' },
+      { id: 'tools', text: 'Tool proficiency demonstrated' },
+      { id: 'fitness', text: 'Fitness continuation' },
+      { id: 'service', text: 'Additional service hours' },
+      { id: 'conference', text: 'Conference + review' },
+    ]},
+  ]},
+
+  { section: 'star-life', ranks: [
+    { id: 'star', name: 'Star Equivalent', short: 'Star', badge: 'Requirements',
+      blurb: 'Active 4 months as First Class equivalent · 6 merit-badge equivalents including 4 Eagle-required · 6 service hours · Leadership position or project 4 months · Conference/review', reqs: [
+      { id: 'active', text: 'Active 4 months as First Class equivalent', input: 'Period' },
+      { id: 'spirit', text: 'Scout spirit (Oath & Law) discussion', input: 'Notes' },
+      { id: 'merit1', text: 'Merit area 1 (Eagle-required)', input: 'Which area?' },
+      { id: 'merit2', text: 'Merit area 2 (Eagle-required)', input: 'Which area?' },
+      { id: 'merit3', text: 'Merit area 3 (Eagle-required)', input: 'Which area?' },
+      { id: 'merit4', text: 'Merit area 4 (Eagle-required)', input: 'Which area?' },
+      { id: 'merit5', text: 'Merit area 5', input: 'Which area?' },
+      { id: 'merit6', text: 'Merit area 6', input: 'Which area?' },
+      { id: 'service', text: '6 hours service', input: 'Projects' },
+      { id: 'leadership', text: 'Leadership position 4 months', input: 'Role' },
+      { id: 'conference', text: 'Conference + review' },
+    ]},
+    { id: 'life', name: 'Life Equivalent', short: 'Life', badge: 'Requirements',
+      blurb: 'Active 6 months as Star equivalent · 5 more merit-badge equivalents (total 11, more core) · 6 hours additional service (conservation preferred) · 6 months leadership · Conference/review', reqs: [
+      { id: 'active', text: 'Active 6 months as Star equivalent', input: 'Period' },
+      { id: 'spirit', text: 'Scout spirit + duty to God discussion' },
+      { id: 'merits', text: 'Merit areas 7–11 (total 11)', input: 'Names of 5 areas' },
+      { id: 'service', text: '6 hours service (conservation preferred)', input: 'Projects' },
+      { id: 'leadership', text: 'Leadership 6 months', input: 'Role' },
+      { id: 'conference', text: 'Conference + review' },
+    ]},
+  ]},
+
+  { section: 'eagle', ranks: [
+    { id: 'eaglereq', name: 'Eagle-Required Merit Badge Equivalents (Core Knowledge Areas)', short: 'Eagle — required areas',
+      blurb: 'Cover thoroughly with study, practice, projects, logs, and demonstration. Choose one option where "OR" appears.', reqs: [
+      { id: 'firstaid', text: 'First Aid', detail: 'Comprehensive emergency care skills' },
+      { id: 'community', text: 'Citizenship in the Community', detail: 'Local government, needs, service' },
+      { id: 'nation', text: 'Citizenship in the Nation', detail: 'Constitution, history, current events, rights/duties' },
+      { id: 'society', text: 'Citizenship in Society', detail: 'Diversity, equity, inclusion, and ethical leadership in community life' },
+      { id: 'world', text: 'Citizenship in the World', detail: 'Global awareness, international relations basics' },
+      { id: 'communication', text: 'Communication', detail: 'Presentations, writing, listening, media' },
+      { id: 'cooking', text: 'Cooking', detail: 'Menu planning, nutrition, outdoor/indoor cooking, cleanup, special diets' },
+      { id: 'fitness', text: 'Personal Fitness', detail: '12-week program with tracking, improvement, nutrition, healthy habits' },
+      { id: 'emergency', text: 'Emergency Preparedness OR Lifesaving', detail: 'Plans, kits, response / water rescue basics' },
+      { id: 'environment', text: 'Environmental Science OR Sustainability', detail: 'Ecosystems, pollution, conservation project, personal practices' },
+      { id: 'management', text: 'Personal Management', detail: 'Budgeting, time management, goals, long-term tracking (13+ weeks)' },
+      { id: 'endurance', text: 'Swimming OR Hiking OR Cycling', detail: 'Distance/skill progression + safety' },
+      { id: 'camping', text: 'Camping', detail: '20 nights preferred; packing, sites, Leave No Trace mastery' },
+      { id: 'familylife', text: 'Family Life', detail: 'Chores, family meetings, project helping family over 90 days' },
+    ]},
+    { id: 'eagleelect', name: 'Additional Elective Merit Areas', short: 'Eagle — electives',
+      blurb: '7 more to reach 21 total (14 required + 7 electives). Examples: Art, Aviation, Backpacking, Bird Study, Chemistry, Dentistry, Disability Awareness, Electricity, Farming, Genealogy, Golf, Graphic Arts, Home Repairs, Journalism, Law, Mammal Study, Manufacturing, Medicine, Metalwork, Moviemaking, Music, Nature, Painting, Personal Safety Awareness, Photography, Programming, Radio, Railroading, Reading, Reptile & Amphibian Study, Scholarship, Sculpture, Soil & Water Conservation, Space Exploration, Sports, Stamp Collecting, Traffic Safety, Veterinary Medicine, Wilderness Survival, Woodwork.', reqs: [
+      { id: 'e1', text: 'Elective 1', input: 'Which area?' },
+      { id: 'e2', text: 'Elective 2', input: 'Which area?' },
+      { id: 'e3', text: 'Elective 3', input: 'Which area?' },
+      { id: 'e4', text: 'Elective 4', input: 'Which area?' },
+      { id: 'e5', text: 'Elective 5', input: 'Which area?' },
+      { id: 'e6', text: 'Elective 6', input: 'Which area?' },
+      { id: 'e7', text: 'Elective 7', input: 'Which area?' },
+    ]},
+    { id: 'eaglefinal', name: 'Leadership & Final Requirements', short: 'Eagle — final', reqs: [
+      { id: 'active', text: 'Active 6 months as Life equivalent' },
+      { id: 'leadership', text: 'Leadership position 6 months', input: 'Role' },
+      { id: 'spirit', text: 'Scout spirit + duty to God discussion' },
+      { id: 'ambitions', text: 'Statement of ambitions & life purpose prepared' },
+      { id: 'positions', text: 'List of positions held (religious, school, community, etc.)' },
+      { id: 'conference', text: 'Final conference' },
+      { id: 'board', text: 'Board of Review (you + other adults recommended)' },
+    ]},
+  ]},
+];
+
+const PROJECT_STAGES = [
+  { id: 'need', name: 'Need identified & project idea', area: 'Describe the need and proposed solution' },
+  { id: 'proposal', name: 'Written proposal completed', area: 'Goals, plan, materials, timeline, helpers, safety, budget' },
+  { id: 'beneficiary', name: 'Beneficiary approval', text: 'Organization & contact' },
+  { id: 'approval', name: 'Parent / unit leader approval', text: 'Notes' },
+  { id: 'execution', name: 'Execution period', area: 'Key dates, hours led, people led, challenges, solutions' },
+  { id: 'report', name: 'Final report & documentation', area: 'Hours, photos, before/after, lessons, impact' },
+  { id: 'accepted', name: 'Project accepted as complete', text: 'Notes' },
+];
+
+const TOTALS = [
+  { id: 'nights', name: 'Nights camped' },
+  { id: 'miles', name: 'Miles hiked' },
+  { id: 'service', name: 'Service hours' },
+  { id: 'outings', name: 'Activities / outings' },
+];
+
+const LAW = ['Trustworthy', 'Loyal', 'Helpful', 'Friendly', 'Courteous', 'Kind', 'Obedient', 'Cheerful', 'Thrifty', 'Brave', 'Clean', 'Reverent'];
+
+const COLORS = ['#2563EB', '#7C3AED', '#059669', '#D97706', '#DC2626', '#0891B2', '#DB2777', '#4D7C0F'];
+const MAX_SCOUTS = 8;
+const STORAGE_KEY = 'home-scouting-tracker:v1';
+const ALL_RANKS = CURRICULUM.flatMap(s => s.ranks);
+
+/* =====================================================================
+   STATE + PERSISTENCE
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sel = v => CSS.escape(v);
+const uid = () => Math.random().toString(36).slice(2, 9);
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+function newScout(i) {
+  return { id: uid(), name: `Scout ${i + 1}`, dob: '', color: COLORS[i % COLORS.length], gaps: '', plan: '' };
+}
+
+function defaultState() {
+  return { version: 1, scouts: [newScout(0)], hidden: [], checks: {}, totals: {}, projects: {}, projectScout: null, reflections: [], court: {}, courtLog: [], lastBackup: null, tourDone: false };
+}
+
+function normalize(data) {
+  const s = Object.assign(defaultState(), data);
+  if (!Array.isArray(s.scouts) || !s.scouts.length) s.scouts = [newScout(0)];
+  s.scouts.forEach((sc, i) => { sc.id = sc.id || uid(); sc.color = sc.color || COLORS[i % COLORS.length]; sc.name = sc.name ?? ''; });
+  ['hidden', 'reflections', 'courtLog'].forEach(k => { if (!Array.isArray(s[k])) s[k] = []; });
+  ['checks', 'totals', 'projects', 'court'].forEach(k => { if (!s[k] || typeof s[k] !== 'object') s[k] = {}; });
+  return s;
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return normalize(JSON.parse(raw));
+  } catch (e) { /* fall through to a fresh tracker */ }
+  return defaultState();
+}
+
+let state = load();
+let saveTimer = null;
+
+function saveNow() {
+  clearTimeout(saveTimer); saveTimer = null;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    setStatus('✓ Saved in this browser');
+  } catch (e) {
+    setStatus('⚠ Not saving here — use Back up', true);
+  }
+}
+function scheduleSave() { setStatus('Saving…'); clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 300); }
+function setStatus(text, warn) { const el = $('#saveStatus'); el.textContent = text; el.classList.toggle('warn', !!warn); }
+
+// Paths look like "checks/foundations.oath/<scoutId>/done". A segment that
+// lands on an array is matched against item ids (e.g. "scouts/<id>/name").
+function resolve(path, create) {
+  const parts = path.split('/');
+  let obj = state;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const p = parts[i];
+    let next = Array.isArray(obj) ? obj.find(x => x.id === p) : obj[p];
+    if (next == null || typeof next !== 'object') {
+      if (!create || Array.isArray(obj)) return null;
+      next = obj[p] = {};
+    }
+    obj = next;
+  }
+  return { obj, key: parts[parts.length - 1] };
+}
+function get(path) { const r = resolve(path, false); return r ? r.obj[r.key] : undefined; }
+function set(path, v) { const r = resolve(path, true); if (r) r.obj[r.key] = v; }
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const nameOf = s => (s && s.name.trim()) || 'Unnamed scout';
+const scoutById = id => state.scouts.find(s => s.id === id);
+
+function ageOf(dob) {
+  if (!dob) return null;
+  const b = new Date(dob + 'T00:00:00'), t = new Date();
+  if (isNaN(b)) return null;
+  let a = t.getFullYear() - b.getFullYear();
+  const m = t.getMonth() - b.getMonth();
+  if (m < 0 || (m === 0 && t.getDate() < b.getDate())) a--;
+  return a;
+}
+
+function monthsUntil18(dob) {
+  const b = new Date(dob + 'T00:00:00'), t = new Date();
+  return (b.getFullYear() + 18 - t.getFullYear()) * 12 + (b.getMonth() - t.getMonth()) - (t.getDate() >= b.getDate() ? 0 : 1);
+}
+
+function suggestedTrack(age) {
+  if (age == null) return '';
+  if (age < 0) return '';
+  if (age <= 7) return 'Suggested start: Foundations → Lion / Tiger → Wolf. No gaps — natural start.';
+  if (age <= 10) return 'Suggested start: Compressed Bridge → Arrow of Light → Scout. Target Scout rank within 6 months.';
+  if (age <= 13) return 'Suggested start: Foundation Bridge → Scout → First Class. Target First Class in 12–18 months.';
+  return 'Suggested start: Accelerated plan — Foundations + Scout ranks, then Star → Life → Eagle. Realistic timeline: 2–3 years.';
+}
+
+const fieldAttrs = (path, label) => `data-path="${esc(path)}" aria-label="${esc(label)}"`;
+const fCheck = (path, label) => `<input type="checkbox" ${fieldAttrs(path, label)}${get(path) ? ' checked' : ''}>`;
+const fText = (path, ph, label) => `<input type="text" ${fieldAttrs(path, label || ph)} value="${esc(get(path))}" placeholder="${esc(ph)}">`;
+const fDate = (path, label) => `<input type="date" ${fieldAttrs(path, label)} value="${esc(get(path))}">`;
+const fArea = (path, ph, label) => `<textarea ${fieldAttrs(path, label || ph)} placeholder="${esc(ph)}">${esc(get(path))}</textarea>`;
+const fNum = (path, label) => `<input type="number" min="0" step="any" inputmode="decimal" ${fieldAttrs(path, label)} value="${esc(get(path))}">`;
+const fScout = (path, label) => `<select ${fieldAttrs(path, label)}><option value="">— Scout —</option>${state.scouts.map(s =>
+  `<option value="${s.id}" data-name-of="${s.id}"${get(path) === s.id ? ' selected' : ''}>${esc(nameOf(s))}</option>`).join('')}</select>`;
+const scoutHead = (s, extra = '') => `<th scope="col" class="s-col s-${s.id}" data-color-of="${s.id}" style="--c:${esc(s.color)}"><span data-name-of="${s.id}">${esc(nameOf(s))}</span>${extra}</th>`;
+
+/* =====================================================================
+   RENDERING
+   ===================================================================== */
+function renderAll() {
+  renderHeader();
+  renderChips();
+  setBarHeight();
+  renderScouts();
+  renderCurriculum();
+  renderDashboard();
+  renderTotals();
+  renderProject();
+  renderReflections();
+  renderCourt();
+  applyHidden();
+  updateAges();
+  updateProgress();
+  updateBackupNote();
+}
+
+function renderHeader() {
+  const parts = state.scouts.map(s => { const a = ageOf(s.dob); return nameOf(s) + (a != null && a >= 0 ? ` (${a})` : ''); });
+  $('#header-names').textContent = parts.join(' · ');
+}
+
+// Keeps anchor jumps clear of the sticky bar, whose height changes with wrapping.
+function setBarHeight() { document.documentElement.style.setProperty('--bar-h', $('#bar').offsetHeight + 'px'); }
+
+function renderChips() {
+  $('#scoutChips').innerHTML = '<span class="chips-label">Show:</span>' + state.scouts.map(s => {
+    const off = state.hidden.includes(s.id);
+    return `<button type="button" class="chip${off ? ' off' : ''}" data-action="toggle-scout" data-id="${s.id}" aria-pressed="${!off}" data-color-of="${s.id}" style="--c:${esc(s.color)}" title="Show/hide this scout's column"><span class="dot"></span><span data-name-of="${s.id}">${esc(nameOf(s))}</span></button>`;
+  }).join('');
+}
+
+function renderScouts() {
+  const canRemove = state.scouts.length > 1;
+  $('#scoutCards').innerHTML = state.scouts.map(s => {
+    const p = `scouts/${s.id}`;
+    return `<div class="scout-card" data-color-of="${s.id}" style="--c:${esc(s.color)}">
+      <div class="scout-card-top">
+        <input type="color" class="swatch" ${fieldAttrs(p + '/color', 'Color')} value="${esc(s.color)}" title="Pick a color">
+        <input type="text" class="scout-name" ${fieldAttrs(p + '/name', 'Scout name')} value="${esc(s.name)}" placeholder="Scout's name">
+        ${canRemove ? `<button type="button" class="icon-btn" data-action="remove-scout" data-id="${s.id}" title="Remove scout" aria-label="Remove scout">✕</button>` : ''}
+      </div>
+      <label class="field"><span>Birthdate</span>${fDate(p + '/dob', 'Birthdate')}</label>
+      <p class="age" data-age-of="${s.id}"></p>
+      <p class="track" data-track-of="${s.id}"></p>
+      <label class="field"><span>Gaps to close</span>${fArea(p + '/gaps', 'Skills missed from earlier phases')}</label>
+      <label class="field"><span>Bridge plan / next steps</span>${fArea(p + '/plan', 'What to work on next, and target dates')}</label>
+    </div>`;
+  }).join('');
+  $('#addScoutBtn').disabled = state.scouts.length >= MAX_SCOUTS;
+}
+
+function renderRank(rank) {
+  const scouts = state.scouts;
+  const head = scouts.map(s => scoutHead(s, `<span class="count" data-count="${rank.id}|${s.id}"></span>`)).join('');
+  const rows = rank.reqs.map(r => {
+    const cells = scouts.map(s => {
+      const base = `checks/${rank.id}.${r.id}/${s.id}`;
+      const who = `${nameOf(s)} — ${r.text}`;
+      return `<td class="cell s-${s.id}"><div class="cell-row">${fCheck(base + '/done', who)}${fDate(base + '/date', who + ' (date)')}</div>${r.input !== undefined ? fText(base + '/note', r.input || 'Notes', who + ' (notes)') : ''}</td>`;
+    }).join('');
+    return `<tr><th scope="row" class="req-col"><span class="req-text">${esc(r.text)}</span>${r.detail ? `<span class="detail">${esc(r.detail)}</span>` : ''}</th>${cells}</tr>`;
+  }).join('');
+  const sign = scouts.map(s => `<td class="cell s-${s.id}">${fText(`checks/${rank.id}.__signoff/${s.id}/note`, 'Name / initials', `${nameOf(s)} — ${rank.short} signed off by`)}</td>`).join('');
+  const intro = (rank.badge || rank.blurb) ? `<p>${rank.badge ? `<span class="badge">${esc(rank.badge)}</span> ` : ''}${esc(rank.blurb || '')}</p>` : '';
+  return `<div class="rank" id="rank-${rank.id}">
+    <div class="phase-overview"><h3>${esc(rank.name)}${rank.ages ? ` <span class="ages">${esc(rank.ages)}</span>` : ''}</h3>${intro}</div>
+    ${rank.note ? `<p class="note">${esc(rank.note)}</p>` : ''}
+    <div class="table-wrap"><table class="req-table">
+      <thead><tr><th scope="col" class="req-col">Requirement</th>${head}</tr></thead>
+      <tbody>${rows}<tr class="signoff"><th scope="row" class="req-col"><span class="req-text">Rank signed off by</span></th>${sign}</tr></tbody>
+    </table></div>
+  </div>`;
+}
+
+function renderCurriculum() {
+  CURRICULUM.forEach(sec => {
+    const host = $(`[data-section="${sel(sec.section)}"]`);
+    if (host) host.innerHTML = sec.ranks.map(renderRank).join('');
+  });
+}
+
+function renderDashboard() {
+  const scouts = state.scouts;
+  const bar = (id, s) => `<td class="s-${s.id}"><div class="progress" data-dash="${id}|${s.id}" data-color-of="${s.id}" style="--c:${esc(s.color)}"><span class="fill"></span><span class="lbl"></span></div></td>`;
+  const rows = ALL_RANKS.map(rank => `<tr><th scope="row" class="req-col"><a href="#rank-${rank.id}">${esc(rank.short)}</a></th>${scouts.map(s => bar(rank.id, s)).join('')}</tr>`).join('')
+    + `<tr><th scope="row" class="req-col"><a href="#project">Eagle project</a></th>${scouts.map(s => bar('project', s)).join('')}</tr>`;
+  $('#dashboard').innerHTML = `<table><thead><tr><th scope="col" class="req-col">Rank</th>${scouts.map(s => scoutHead(s)).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function renderTotals() {
+  const scouts = state.scouts;
+  const rows = TOTALS.map(t => `<tr><th scope="row" class="req-col">${esc(t.name)}</th>${scouts.map(s => `<td class="s-${s.id}">${fNum(`totals/${s.id}/${t.id}`, `${nameOf(s)} — ${t.name}`)}</td>`).join('')}</tr>`).join('');
+  $('#totals').innerHTML = `<table><thead><tr><th scope="col" class="req-col">Total</th>${scouts.map(s => scoutHead(s)).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function renderProject() {
+  if (!scoutById(state.projectScout)) state.projectScout = state.scouts[0].id;
+  const sid = state.projectScout;
+  $('#projectTabs').innerHTML = state.scouts.map(s =>
+    `<button type="button" class="tab" role="tab" aria-selected="${s.id === sid}" data-action="project-scout" data-id="${s.id}" data-color-of="${s.id}" style="--c:${esc(s.color)}"><span data-name-of="${s.id}">${esc(nameOf(s))}</span></button>`).join('');
+  const rows = PROJECT_STAGES.map(st => {
+    const p = `projects/${sid}/${st.id}`;
+    const detail = st.area ? fArea(p + '/text', st.area, st.name) : fText(p + '/text', st.text, st.name);
+    return `<tr><th scope="row" class="req-col"><span class="req-text">${esc(st.name)}</span></th><td>${detail}</td><td style="width:9.5rem">${fDate(p + '/date', st.name + ' date')}</td><td style="width:12rem">${fText(p + '/by', 'Name', st.name + ' approved by')}</td></tr>`;
+  }).join('');
+  $('#projectTable').innerHTML = `<table><thead><tr><th scope="col" class="req-col">Stage</th><th scope="col">Details / notes</th><th scope="col">Date</th><th scope="col">Signed / approved by</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function renderReflections() {
+  const list = state.reflections;
+  if (!list.length) {
+    $('#reflectionList').innerHTML = '<p class="empty">No reflections yet. Click “New reflection” after your next activity.</p>';
+    return;
+  }
+  $('#reflectionList').innerHTML = list.map((r, i) => {
+    const p = `reflections/${r.id}`;
+    const law = LAW.map(pt => `<tr><th scope="row" class="req-col">${pt}</th><td>${fArea(`${p}/law/${pt}/show`, '', `${pt}: how did I show it?`)}</td><td>${fArea(`${p}/law/${pt}/better`, '', `${pt}: how could I do better?`)}</td></tr>`).join('');
+    return `<details class="reflection-box"${i === 0 ? ' open' : ''}>
+      <summary><span data-text="${p}/date">${esc(r.date) || 'No date'}</span> · <span data-text-scout="${p}/scout">${esc(r.scout ? nameOf(scoutById(r.scout)) : 'No scout')}</span> · <span data-text="${p}/activity">${esc(r.activity) || 'Untitled activity'}</span></summary>
+      <div class="form-grid">
+        <label class="field"><span>Date</span>${fDate(p + '/date', 'Date')}</label>
+        <label class="field"><span>Scout</span>${fScout(p + '/scout', 'Scout')}</label>
+        <label class="field"><span>Activity / rank</span>${fText(p + '/activity', 'e.g. Tenderfoot campout', 'Activity or rank')}</label>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th scope="col" class="req-col">Oath/Law point</th><th scope="col">How did I show it today?</th><th scope="col">How could I do better?</th></tr></thead><tbody>${law}</tbody></table></div>
+      <label class="field"><span>Duty to God / family discussion</span>${fArea(p + '/duty', '', 'Duty to God / family discussion')}</label>
+      <label class="field"><span>Parent / mentor note</span>${fArea(p + '/note', '', 'Parent or mentor note')}</label>
+      <button type="button" class="btn danger" data-action="delete-reflection" data-id="${r.id}">Delete reflection</button>
+    </details>`;
+  }).join('');
+}
+
+function renderCourt() {
+  const c = 'court';
+  $('#courtPlan').innerHTML = `<table><thead><tr><th scope="col" class="req-col">Element</th><th scope="col">Details</th></tr></thead><tbody>
+    <tr><th scope="row" class="req-col">Date &amp; setting</th><td><div class="form-grid">${fDate(c + '/date', 'Court of Honor date')}${fText(c + '/setting', 'Location / outdoor setting')}</div></td></tr>
+    <tr><th scope="row" class="req-col">Scout honored</th><td><div class="form-grid">${fScout(c + '/scout', 'Scout honored')}${fText(c + '/rank', 'Rank equivalent completed')}</div></td></tr>
+    <tr><th scope="row" class="req-col">Guest speakers</th><td>${fText(c + '/guests', 'Other adults, family, mentors')}</td></tr>
+    <tr><th scope="row" class="req-col">Program elements</th><td><ul style="margin:0"><li>Welcome and explanation of the rank</li><li>Scout shares what they learned (teach-back)</li><li>Recitation of Oath/Law</li><li>Certificate or recognition card</li><li>Special meal or treat</li><li>Outdoor recognition (campsite ceremony if possible)</li><li>Family photo</li></ul></td></tr>
+    <tr><th scope="row" class="req-col">Parent's remarks</th><td>${fArea(c + '/remarks', "What this means, what you're proud of, expectations going forward")}</td></tr>
+    <tr><th scope="row" class="req-col">Signatures</th><td><div class="form-grid">${fText(c + '/sigScout', 'Scout')}${fText(c + '/sigParent', 'Parent')}${fText(c + '/sigGuest', 'Guest')}</div></td></tr>
+  </tbody></table>`;
+
+  const rows = state.courtLog.map(e => {
+    const p = `courtLog/${e.id}`;
+    return `<tr><td>${fDate(p + '/date', 'Date')}</td><td>${fScout(p + '/scout', 'Scout')}</td><td>${fText(p + '/rank', '', 'Rank')}</td><td>${fText(p + '/guest', '', 'Guest speaker')}</td><td>${fText(p + '/meal', '', 'Special meal')}</td><td>${fText(p + '/notes', '', 'Notes')}</td><td><button type="button" class="icon-btn" data-action="delete-court" data-id="${e.id}" aria-label="Delete entry" title="Delete entry">✕</button></td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="empty">No Courts of Honor logged yet.</td></tr>';
+  $('#courtLog').innerHTML = `<table><thead><tr><th scope="col" style="width:9.5rem">Date</th><th scope="col">Scout</th><th scope="col">Rank</th><th scope="col">Guest speaker</th><th scope="col">Special meal</th><th scope="col">Notes</th><th scope="col" style="width:2rem"></th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function applyHidden() {
+  state.hidden = state.hidden.filter(id => scoutById(id));
+  $('#hiddenScouts').textContent = state.hidden.map(id => `.s-${id}{display:none!important}`).join('\n');
+}
+
+function updateAges() {
+  state.scouts.forEach(s => {
+    const a = ageOf(s.dob);
+    const ageEl = $(`[data-age-of="${s.id}"]`), trackEl = $(`[data-track-of="${s.id}"]`);
+    if (!ageEl) return;
+    if (a == null || a < 0) {
+      ageEl.textContent = 'Add a birthdate to see a suggested starting track.';
+      ageEl.style.fontWeight = '400';
+    } else {
+      let txt = `Age ${a}`;
+      if (a >= 11 && a < 18) {
+        const m = monthsUntil18(s.dob);
+        txt += ` · ${Math.floor(m / 12)} yr ${m % 12} mo until 18th birthday`;
+      }
+      ageEl.textContent = txt;
+      ageEl.style.fontWeight = '';
+    }
+    trackEl.textContent = suggestedTrack(a);
+  });
+}
+
+function progressOf(id, sid) {
+  if (id === 'project') {
+    return { done: PROJECT_STAGES.filter(st => get(`projects/${sid}/${st.id}/date`)).length, total: PROJECT_STAGES.length };
+  }
+  const rank = ALL_RANKS.find(r => r.id === id);
+  return { done: rank.reqs.filter(r => get(`checks/${id}.${r.id}/${sid}/done`)).length, total: rank.reqs.length };
+}
+
+function updateProgress() {
+  $$('[data-count]').forEach(el => {
+    const [id, sid] = el.dataset.count.split('|');
+    const { done, total } = progressOf(id, sid);
+    el.textContent = `${done}/${total}`;
+    el.classList.toggle('done', done === total);
+  });
+  $$('[data-dash]').forEach(el => {
+    const [id, sid] = el.dataset.dash.split('|');
+    const { done, total } = progressOf(id, sid);
+    el.querySelector('.fill').style.width = `${(100 * done / total).toFixed(1)}%`;
+    el.querySelector('.lbl').textContent = `${done}/${total}`;
+    el.classList.toggle('complete', done === total);
+    el.classList.toggle('started', done > 0);
+  });
+}
+
+function updateNames(id) {
+  const s = scoutById(id);
+  $$(`[data-name-of="${sel(id)}"]`).forEach(el => { el.textContent = nameOf(s); });
+  $$('[data-text-scout]').forEach(el => { if (get(el.dataset.textScout) === id) el.textContent = nameOf(s); });
+  renderHeader();
+}
+
+function updateBackupNote() {
+  const el = $('#backupNote');
+  if (!state.lastBackup) { el.textContent = 'No backup downloaded yet.'; return; }
+  const days = Math.floor((Date.now() - new Date(state.lastBackup)) / 86400000);
+  el.textContent = `Last backup: ${days === 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago'}.`;
+}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+function onField(e) {
+  const el = e.target;
+  const path = el.dataset && el.dataset.path;
+  if (!path) return;
+  const v = el.type === 'checkbox' ? el.checked : el.value;
+  if (get(path) === v) return;
+  set(path, v);
+
+  const parts = path.split('/');
+  if (parts[0] === 'checks' && parts[3] === 'done' && v) {
+    const datePath = parts.slice(0, 3).join('/') + '/date';
+    if (!get(datePath)) {
+      set(datePath, today());
+      const d = $(`[data-path="${sel(datePath)}"]`);
+      if (d) d.value = today();
+    }
+  }
+  if (parts[0] === 'scouts') {
+    const [, id, field] = parts;
+    if (field === 'name') updateNames(id);
+    if (field === 'dob') { updateAges(); renderHeader(); }
+    if (field === 'color') $$(`[data-color-of="${sel(id)}"]`).forEach(n => n.style.setProperty('--c', v));
+  }
+  $$(`[data-text="${sel(path)}"]`).forEach(n => { n.textContent = v || (parts[parts.length - 1] === 'date' ? 'No date' : 'Untitled activity'); });
+  $$(`[data-text-scout="${sel(path)}"]`).forEach(n => { n.textContent = v ? nameOf(scoutById(v)) : 'No scout'; });
+  updateProgress();
+  scheduleSave();
+}
+document.addEventListener('input', onField);
+document.addEventListener('change', onField);
+
+const actions = {
+  'add-scout'() {
+    if (state.scouts.length >= MAX_SCOUTS) return;
+    const s = newScout(state.scouts.length);
+    const used = new Set(state.scouts.map(x => x.color));
+    s.color = COLORS.find(c => !used.has(c)) || s.color;
+    state.scouts.push(s);
+    renderAll(); saveNow();
+    const input = $(`[data-path="scouts/${s.id}/name"]`);
+    if (input) { input.focus(); input.select(); }
+  },
+  'remove-scout'(id) {
+    const s = scoutById(id);
+    if (!s || state.scouts.length <= 1) return;
+    if (!confirm(`Remove ${nameOf(s)}? All of their checkmarks, dates, and notes will be deleted.`)) return;
+    state.scouts = state.scouts.filter(x => x.id !== id);
+    Object.values(state.checks).forEach(row => { delete row[id]; });
+    delete state.totals[id]; delete state.projects[id];
+    renderAll(); saveNow();
+  },
+  'toggle-scout'(id) {
+    const hidden = new Set(state.hidden);
+    if (hidden.has(id)) hidden.delete(id);
+    else if (state.scouts.length - hidden.size > 1) hidden.add(id);
+    state.hidden = [...hidden];
+    renderChips(); setBarHeight(); applyHidden(); saveNow();
+  },
+  'project-scout'(id) { state.projectScout = id; renderProject(); saveNow(); },
+  'add-reflection'() {
+    const firstVisible = state.scouts.find(s => !state.hidden.includes(s.id));
+    state.reflections.unshift({ id: uid(), date: today(), scout: firstVisible ? firstVisible.id : '', activity: '' });
+    renderReflections(); saveNow();
+    const input = $(`[data-path="reflections/${state.reflections[0].id}/activity"]`);
+    if (input) input.focus();
+  },
+  'delete-reflection'(id) {
+    if (!confirm('Delete this reflection?')) return;
+    state.reflections = state.reflections.filter(r => r.id !== id);
+    renderReflections(); saveNow();
+  },
+  'add-court'() { state.courtLog.push({ id: uid(), date: today() }); renderCourt(); saveNow(); },
+  'delete-court'(id) {
+    if (!confirm('Delete this Court of Honor entry?')) return;
+    state.courtLog = state.courtLog.filter(e => e.id !== id);
+    renderCourt(); saveNow();
+  },
+  export() {
+    state.lastBackup = new Date().toISOString();
+    saveNow();
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `home-scouting-backup-${today()}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    updateBackupNote();
+  },
+  import() { $('#importFile').click(); },
+  reset() {
+    if (!confirm('Start over? This erases every scout, checkmark, and note in this browser. Download a backup first if you might want them back.')) return;
+    state = defaultState();
+    state.tourDone = true;
+    renderAll(); saveNow();
+  },
+  print() { window.print(); },
+  tour() { startTour(); },
+  'tour-next'() { tourIdx < TOUR.length - 1 ? showStep(tourIdx + 1) : endTour(); },
+  'tour-back'() { if (tourIdx > 0) showStep(tourIdx - 1); },
+  'tour-skip'() { endTour(); },
+};
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const fn = actions[btn.dataset.action];
+  if (fn) { e.preventDefault(); fn(btn.dataset.id); }
+});
+
+$('#importFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    let data;
+    try { data = JSON.parse(reader.result); } catch (err) { alert('That file is not a valid backup (could not read JSON).'); return; }
+    if (!data || !Array.isArray(data.scouts) || !data.scouts.length) { alert('That file does not look like a Home Scouting Tracker backup.'); return; }
+    const names = data.scouts.map(s => s.name || 'Unnamed').join(', ');
+    if (!confirm(`Replace everything in this browser with the backup for: ${names}?`)) return;
+    state = normalize(data);
+    state.tourDone = true;
+    renderAll(); saveNow();
+  };
+  reader.readAsText(file);
+});
+
+window.addEventListener('beforeprint', () => { $$('details').forEach(d => { d.dataset.wasOpen = d.open; d.open = true; }); });
+window.addEventListener('afterprint', () => { $$('details').forEach(d => { d.open = d.dataset.wasOpen === 'true'; }); });
+window.addEventListener('pagehide', () => { if (saveTimer) saveNow(); });
+
+/* =====================================================================
+   GUIDED TOUR
+   ===================================================================== */
+const TOUR = [
+  { title: 'Welcome to your Home Scouting Tracker',
+    body: '<p>This page guides a family through a Cub Scout → Eagle Scout equivalent path at home.</p><p>Everything you enter <strong>saves automatically in this browser</strong> — nothing is uploaded anywhere. This one-minute tour covers the essentials.</p>' },
+  { target: '#scoutCards', title: 'Set up your scouts',
+    body: '<p>Each card is one scout. Type a name, pick a color, and add a birthdate — the card then suggests a starting track for their age.</p><p>Use <em>Gaps</em> and <em>Bridge plan</em> to note what an older scout missed and how they will catch up.</p>' },
+  { target: '#addScoutBtn', title: 'Add more scouts',
+    body: '<p>Track up to 8 scouts. Each one gets their own column in every requirement table.</p>' },
+  { target: '#scoutChips', title: 'Show only who matters',
+    body: '<p>Click a name to hide or show that scout\'s column everywhere — handy when an older scout has no Cub requirements left.</p><p>Hide everyone else before printing to get a single scout\'s record.</p>' },
+  { target: '#dashboard', title: 'Progress at a glance',
+    body: '<p>Bars fill in as you check off requirements. Click any rank name to jump straight to its table.</p>' },
+  { target: '#rank-foundations .table-wrap', title: 'Sign off requirements',
+    body: '<p>Check the box when a requirement is <strong>solidly demonstrated</strong>. Today\'s date fills in automatically — change it if the work happened earlier.</p><p>The bottom row records who signed off the whole rank.</p>' },
+  { target: '#mainNav', title: 'Jump between sections',
+    body: '<p>Foundations through the Eagle project, plus Oath &amp; Law reflections, Courts of Honor, guidance, and resources.</p>' },
+  { target: '#dataPanel', title: 'Back up your data',
+    body: '<p>Your progress lives only in this browser. <strong>Download a backup now and then</strong> — and use <em>Restore</em> to move it to another computer or browser.</p>' },
+  { target: '#printBtn', title: 'Print or save as PDF',
+    body: '<p>Prints the whole tracker with your entries filled in, ready for a binder.</p>' },
+  { target: '#tourBtn', title: 'You\'re ready',
+    body: '<p>Start with <strong>Foundations</strong> — every scout works through them together.</p><p>You can replay this tour any time from here.</p>' },
+];
+let tourIdx = -1;
+
+function startTour() {
+  $('#tour').hidden = false;
+  document.addEventListener('keydown', tourKeys);
+  showStep(0);
+}
+
+function endTour() {
+  $('#tour').hidden = true;
+  tourIdx = -1;
+  document.removeEventListener('keydown', tourKeys);
+  if (!state.tourDone) { state.tourDone = true; saveNow(); }
+  $('#tourBtn').focus({ preventScroll: true });
+}
+
+function tourKeys(e) {
+  if (e.key === 'Escape') endTour();
+  else if (e.key === 'ArrowRight' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) actions['tour-next']();
+  else if (e.key === 'ArrowLeft' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) actions['tour-back']();
+}
+
+function showStep(i) {
+  tourIdx = i;
+  const step = TOUR[i];
+  $('#tourCount').textContent = `Step ${i + 1} of ${TOUR.length}`;
+  $('#tourTitle').textContent = step.title;
+  $('#tourBody').innerHTML = step.body;
+  $('#tourBack').disabled = i === 0;
+  $('#tourNext').textContent = i === TOUR.length - 1 ? 'Finish' : 'Next';
+  const target = step.target && $(step.target);
+  if (target) {
+    // Scroll so the target sits below the sticky bar with room for the popover.
+    const barH = $('#bar').offsetHeight;
+    const r = target.getBoundingClientRect();
+    const inBar = target.closest('#bar');
+    if (!inBar) window.scrollTo({ top: window.scrollY + r.top - barH - 24, behavior: 'instant' });
+  }
+  positionTour();
+  $('#tourNext').focus({ preventScroll: true });
+}
+
+function positionTour() {
+  if (tourIdx < 0) return;
+  const step = TOUR[tourIdx];
+  const target = step.target && $(step.target);
+  const spot = $('#tourSpot'), pop = $('#tourPop');
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight, pad = 6, gap = 12;
+  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  if (!target) {
+    Object.assign(spot.style, { top: `${vh / 2}px`, left: `${vw / 2}px`, width: '0px', height: '0px' });
+    Object.assign(pop.style, { top: `${Math.max(16, (vh - ph) / 2)}px`, left: `${(vw - pw) / 2}px` });
+    return;
+  }
+  const r = target.getBoundingClientRect();
+  const top = Math.max(r.top - pad, 4), left = Math.max(r.left - pad, 4);
+  const bottom = Math.min(r.bottom + pad, vh - 4), right = Math.min(r.right + pad, vw - 4);
+  Object.assign(spot.style, { top: `${top}px`, left: `${left}px`, width: `${Math.max(0, right - left)}px`, height: `${Math.max(0, bottom - top)}px` });
+  let pt = bottom + gap;
+  if (pt + ph > vh - 8) pt = top - gap - ph;
+  if (pt < 8) pt = vh - ph - 16;
+  const pl = Math.min(Math.max(left, 16), vw - pw - 16);
+  Object.assign(pop.style, { top: `${pt}px`, left: `${pl}px` });
+}
+window.addEventListener('resize', () => { setBarHeight(); positionTour(); });
+window.addEventListener('scroll', positionTour, { passive: true });
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+renderAll();
+saveNow();
+if (!state.tourDone) setTimeout(startTour, 400);
+
+})();
+</script>
+</body>
+</html>
