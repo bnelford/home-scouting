@@ -7,28 +7,28 @@
 ![Works offline](https://img.shields.io/badge/works-offline-C4A35A)
 [![Open issues](https://img.shields.io/github/issues/bnelford/home-scouting)](https://github.com/bnelford/home-scouting/issues)
 
-**A free, single-file progress tracker for families teaching a Cub Scout → Eagle Scout equivalent path at home.**
+**A free, single-file progress tracker for dads leading their boys through a Cub Scout → Eagle Scout equivalent path at home.**
 
-Open one HTML file in your browser and track any number of kids (up to 8) through Foundations, the Cub ranks, Scout through First Class, Star, Life, Eagle, and the Eagle project. It has no install, no account, and no server. Your data stays on your device.
+Open one HTML file in your browser and track up to 8 boys through Foundations, the Cub ranks, Scout through First Class, Star, Life, Eagle, and the Eagle project. It has no install, no account, and no server. Your data stays on your device.
 
 **▶ [Try it live](https://bnelford.github.io/home-scouting/)**
 
-![Overview with three scouts](docs/screenshot-overview.png)
+![Overview with three boys](docs/screenshot-overview.png)
 
 ---
 
 ## Features
 
 - **Every rank in one place.** The tracker covers Foundations, Lion/Tiger, Wolf, Bear, Webelos, Arrow of Light, Scout, Tenderfoot, Second Class, First Class, Star, Life, Eagle-required areas, Eagle electives, final Eagle requirements, and the Eagle leadership service project.
-- **Multiple scouts side by side.** Each scout gets a colored column in every table. Hide a scout's columns with one click.
+- **Brothers side by side.** Each boy gets a colored column in every table. Hide a boy's columns with one click.
 - **Autosave.** Checkmarks, dates, and notes save in your browser as you type.
 - **Auto-dated sign-offs.** Checking a requirement fills in today's date. Each rank has a "signed off by" row.
-- **Progress dashboard.** A bar for every rank and every scout, updated live.
-- **Age-aware starting tracks.** Enter a birthdate to get a suggested starting point and a countdown to the 18th birthday. This helps families who start late.
+- **Progress dashboard.** A bar for every rank and every boy, updated live.
+- **Age-aware starting tracks.** Enter a birthdate to get a suggested starting point and a countdown to the 18th birthday. This helps when an older boy is starting late.
 - **Running totals** for nights camped, miles hiked, service hours, and outings.
 - **Oath & Law reflections** and a **Court of Honor** planner and log.
 - **Backup and restore** to a JSON file, which also lets you move data between devices.
-- **Print or save as PDF.** Hide the other scouts first to print one scout's record.
+- **Print or save as PDF.** Hide the other boys first to print one boy's record.
 - **Guided tour** that runs on first visit. Replay it with the **Tour** button.
 - **Works offline.** It's one self-contained HTML file with no dependencies.
 
@@ -44,7 +44,7 @@ Open one HTML file in your browser and track any number of kids (up to 8) throug
 
 1. Download [`index.html`](index.html). On GitHub, open the file, click **Download raw file** (⬇), and save it somewhere permanent, such as `Documents/Scouting/`.
 2. Double-click it to open it in your browser.
-3. Follow the tour. Add your scouts, then start checking off Foundations.
+3. Follow the tour. Add your boys, then start checking off Foundations.
 
 ### Option 2 — Clone the repo
 
@@ -87,15 +87,15 @@ So:
 
 | Task | How |
 |---|---|
-| Add a scout | **Overview → + Add scout**. Set a name, color, and birthdate. |
-| Record gaps and a catch-up plan | Fill in the **Gaps to close** and **Bridge plan** boxes on each scout card. |
+| Add a boy | **Overview → + Add boy**. Set a name, color, and birthdate. |
+| Record gaps and a catch-up plan | Fill in the **Gaps to close** and **Bridge plan** boxes on each boy's card. |
 | Sign off a requirement | Check the box. The date fills in automatically and you can edit it. |
 | Record who approved a rank | Fill in the **Rank signed off by** row at the bottom of each table. |
-| Focus on certain scouts | Click their name chips in the sticky bar to hide or show their columns. |
-| Track the Eagle project | **Eagle Project** section. Pick a scout tab. A stage counts as done once it has a date. |
+| Focus on certain boys | Click their name chips in the sticky bar to hide or show their columns. |
+| Track the Eagle project | **Eagle Project** section. Pick a boy's tab. A stage counts as done once it has a date. |
 | Log a reflection | **Reflections → + New reflection**. |
 | Plan or log a Court of Honor | **Courts of Honor** section. |
-| Print one scout's record | Hide everyone else with the chips, then click **Print**. |
+| Print one boy's record | Hide the other boys with the chips, then click **Print**. |
 | Replay the tour | Click **Tour** in the sticky bar. |
 
 ---
@@ -112,7 +112,7 @@ All requirements live in one JavaScript array, `CURRICULUM`, near the top of the
       { id: 'oath',  text: 'Oath, Law, Motto, Slogan — memorize + explain' },
       { id: 'knots', text: 'Square knot, two half-hitches, taut-line',
                      detail: 'Smaller description under the requirement' },
-      { id: 'elect', text: 'Elective', input: 'Which one?' },  // adds a per-scout text box
+      { id: 'elect', text: 'Elective', input: 'Which one?' },  // adds a per-boy text box
     ]},
 ]}
 ```
@@ -125,11 +125,11 @@ All requirements live in one JavaScript array, `CURRICULUM`, near the top of the
 | `ages`, `badge`, `blurb`, `note` | Optional descriptive text. |
 | `reqs[].text` | The requirement. Safe to reword at any time. |
 | `reqs[].detail` | Optional secondary line. |
-| `reqs[].input` | Optional per-scout text box. The value is its placeholder. |
+| `reqs[].input` | Optional per-boy text box. The value is its placeholder. |
 
 To add a new rank, add an object to `ranks`. It appears in the page and in the dashboard automatically. Changing or removing a requirement's `id` orphans any saved checkmarks for it. They stay in the backup file but are no longer shown.
 
-The other editable lists are in the same script: `PROJECT_STAGES` (Eagle project), `TOTALS` (running totals), `LAW` (reflection rows), and `COLORS` (scout palette).
+The other editable lists are in the same script: `PROJECT_STAGES` (Eagle project), `TOTALS` (running totals), `LAW` (reflection rows), and `COLORS` (column colors).
 
 ---
 
@@ -145,7 +145,7 @@ Issues and pull requests are welcome, especially:
 - accessibility improvements, and
 - translations.
 
-Please keep the project a **single dependency-free HTML file** so non-technical families can download and open it.
+Please keep the project a **single dependency-free HTML file** so any dad can download and open it.
 
 ## Disclaimer
 

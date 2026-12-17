@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="A free, offline, single-file tracker for families teaching a Cub Scout to Eagle Scout equivalent path at home.">
+<meta name="description" content="A free, offline, single-file tracker for fathers teaching their sons a Cub Scout to Eagle Scout equivalent path at home.">
 <title>Home Scouting Tracker</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛺</text></svg>">
 <style>
@@ -175,7 +175,7 @@
 
 <header>
   <h1>Home Scouting Tracker</h1>
-  <p>Cub Scout → Webelos → Scouts BSA → Eagle equivalent · Parent-led instruction</p>
+  <p>Cub Scout → Webelos → Scouts BSA → Eagle equivalent · Father-led instruction</p>
   <p id="header-names"></p>
 </header>
 
@@ -194,7 +194,7 @@
     <a href="#resources">Resources</a>
   </nav>
   <div class="toolbar">
-    <div class="chips" id="scoutChips" aria-label="Show or hide scouts"></div>
+    <div class="chips" id="scoutChips" aria-label="Show or hide boys"></div>
     <div class="actions">
       <span class="save-status" id="saveStatus" role="status" aria-live="polite"></span>
       <button type="button" class="btn" id="tourBtn" data-action="tour">Tour</button>
@@ -209,12 +209,12 @@
 <!-- ========== OVERVIEW ========== -->
 <section id="overview">
   <h2>Overview</h2>
-  <p class="intro">Track each scout's progress through the full path. The same requirements apply to everyone — but each scout works at their own pace. Sign off only when a requirement is solidly demonstrated.</p>
+  <p class="intro">Track each boy's progress through the full path. The same requirements apply to every boy — but each boy works at his own pace. Sign off only when a requirement is solidly demonstrated.</p>
 
-  <h3>Your Scouts</h3>
-  <p class="note">Add each scout, then use the name chips in the bar above to show or hide their column in every table.</p>
+  <h3>Your Boys</h3>
+  <p class="note">Add each boy, then use the name chips in the bar above to show or hide his column in every table.</p>
   <div class="scout-grid" id="scoutCards"></div>
-  <button type="button" class="btn primary" id="addScoutBtn" data-action="add-scout">+ Add scout</button>
+  <button type="button" class="btn primary" id="addScoutBtn" data-action="add-scout">+ Add boy</button>
 
   <h3>Progress Dashboard</h3>
   <div class="table-wrap" id="dashboard"></div>
@@ -235,7 +235,7 @@
   </div>
 
   <h3>Starting Late? Gap Analysis by Starting Age</h3>
-  <p class="intro">Starting at an older age means skill gaps from skipped phases. The course adapts: <strong>all scouts work Foundations together</strong>, older scouts do a compressed "Bridge" covering the essential skills they missed, and peer teaching reinforces learning for everyone. Emphasize real competence over checking boxes. Don't rush — consolidate before advancing.</p>
+  <p class="intro">Starting at an older age means skill gaps from skipped phases. The course adapts: <strong>all boys work Foundations together</strong>, older boys do a compressed "Bridge" covering the essential skills they missed, and peer teaching reinforces learning for everyone. Emphasize real competence over checking boxes. Don't rush — consolidate before advancing.</p>
   <div class="table-wrap">
   <table>
     <thead>
@@ -252,13 +252,13 @@
         <td><strong>~8–10</strong></td>
         <td>Arrow of Light → Scout</td>
         <td>Earlier Cub phases: basic knots, campfire cooking, flag ceremonies, map/compass intro, first aid basics, community service, nature identification, buddy/lost protocols, fitness tracking</td>
-        <td><strong>Compressed Bridge:</strong> Cover Foundations + key Cub skills (knots, first aid, cooking help, flag ceremony, map intro) <em>while</em> working Arrow of Light. Teach younger siblings skills as you learn them. Target Scout rank within 6 months of starting.</td>
+        <td><strong>Compressed Bridge:</strong> Cover Foundations + key Cub skills (knots, first aid, cooking help, flag ceremony, map intro) <em>while</em> working Arrow of Light. Teach younger brothers skills as you learn them. Target Scout rank within 6 months of starting.</td>
       </tr>
       <tr>
         <td><strong>~11–13</strong></td>
         <td>Scout → First Class</td>
         <td>Everything from Lion through Webelos: Oath/Law depth, knots, knife safety, campout skills, first aid, navigation basics, fitness, flag ceremony, community service, Outdoor Code</td>
-        <td><strong>Foundation Bridge:</strong> Complete the Foundations checklist immediately. Learn all knots, knife safety, first aid, Outdoor Code. Work Scout → Tenderfoot simultaneously. Target First Class within 12–18 months. Use peer teaching with younger scouts to reinforce.</td>
+        <td><strong>Foundation Bridge:</strong> Complete the Foundations checklist immediately. Learn all knots, knife safety, first aid, Outdoor Code. Work Scout → Tenderfoot simultaneously. Target First Class within 12–18 months. Use peer teaching with younger boys to reinforce.</td>
       </tr>
       <tr>
         <td><strong>~14+</strong></td>
@@ -272,33 +272,33 @@
 
   <h3>Catch-Up Strategies</h3>
   <ul>
-    <li><strong>Everyone together for Foundations</strong> — Oath/Law, sign/salute, first-aid kit, pocketknife safety, personal safety, duty to God. Every scout starts here at the same time.</li>
-    <li><strong>Peer teaching</strong> — Older scouts teach younger ones. Teaching cements knowledge and builds leadership: your oldest teaches knots to your youngest; a middle scout teaches fire safety.</li>
-    <li><strong>Family outings serve multiple purposes</strong> — One campout can cover a young scout's outdoor adventure, an older scout's campout requirement, and another's hiking requirement.</li>
-    <li><strong>Prioritize by impact</strong> — For older scouts, first aid, outdoor skills, fitness, and cooking matter more than earning every elective. Build competence first, breadth second.</li>
-    <li><strong>Don't skip character</strong> — Reflection on the Oath and Law, service projects, and duty-to-God discussions are constant. Older scouts can lead these discussions for the whole family.</li>
+    <li><strong>All boys together for Foundations</strong> — Oath/Law, sign/salute, first-aid kit, pocketknife safety, personal safety, duty to God. Every boy starts here at the same time.</li>
+    <li><strong>Peer teaching</strong> — Older boys teach younger ones. Teaching cements knowledge and builds leadership: your oldest teaches knots to your youngest; a middle son teaches fire safety.</li>
+    <li><strong>Family outings serve multiple purposes</strong> — One campout can cover a young boy's outdoor adventure, an older boy's campout requirement, and another's hiking requirement.</li>
+    <li><strong>Prioritize by impact</strong> — For older boys, first aid, outdoor skills, fitness, and cooking matter more than earning every elective. Build competence first, breadth second.</li>
+    <li><strong>Don't skip character</strong> — Reflection on the Oath and Law, service projects, and duty-to-God discussions are constant. Older boys can lead these discussions for the whole family.</li>
     <li><strong>Adjust pacing</strong> — A 14-year-old starting fresh may need 2–3 years to reach Eagle; a 12-year-old may need 12–18 months to reach First Class. Neither is slow — this is real mastery.</li>
-    <li><strong>Use the overlap</strong> — First aid, camping, fitness, and citizenship appear across phases. Once a scout has learned first aid, they don't re-learn it for the next rank.</li>
+    <li><strong>Use the overlap</strong> — First aid, camping, fitness, and citizenship appear across phases. Once a boy has learned first aid, he doesn't re-learn it for the next rank.</li>
   </ul>
 
   <h3>Recommended First 30 Days</h3>
   <ul>
-    <li>Set up your scouts above (names, birthdates, gaps, and a bridge plan)</li>
+    <li>Set up your boys above (names, birthdates, gaps, and a bridge plan)</li>
     <li>Complete the Foundations checklist together (Oath/Law, sign/salute, first-aid kit, pocketknife safety, personal safety)</li>
-    <li>First family campout (backyard or local park) — everyone participates at their level</li>
-    <li>Oldest scouts begin learning the 6 basic knots (square, two half-hitches, taut-line, clove hitch, bowline, figure-8)</li>
-    <li>Scouts working toward Scout/Tenderfoot begin first-aid basics (cuts, blisters, burns, choking)</li>
-    <li>Arrow of Light–age scouts begin nature identification walks</li>
-    <li>Youngest scouts begin nature exploration and basic safety rules</li>
+    <li>First family campout (backyard or local park) — every boy participates at his level</li>
+    <li>Oldest boys begin learning the 6 basic knots (square, two half-hitches, taut-line, clove hitch, bowline, figure-8)</li>
+    <li>Boys working toward Scout/Tenderfoot begin first-aid basics (cuts, blisters, burns, choking)</li>
+    <li>Arrow of Light–age boys begin nature identification walks</li>
+    <li>Youngest boys begin nature exploration and basic safety rules</li>
     <li>Family discussion of duty to God / reverence</li>
-    <li>First "Scoutmaster conference" with each scout (one-on-one conversation about goals and expectations)</li>
+    <li>First "Scoutmaster conference" with each boy (one-on-one conversation about goals and expectations)</li>
   </ul>
 </section>
 
 <!-- ========== FOUNDATIONS ========== -->
 <section id="foundations">
   <h2>Core Foundations (Do First — Revisit Often)</h2>
-  <p class="intro">These run through every phase. Mastery is expected before advancing far. All scouts work through these together as a family.</p>
+  <p class="intro">These run through every phase. Mastery is expected before advancing far. All boys work through these together, led by Dad.</p>
   <p><strong>Core principle:</strong> Competence + Character + Leadership + Service. The Oath and Law are the operating system, not decoration.</p>
   <div data-section="foundations"></div>
 </section>
@@ -306,7 +306,7 @@
 <!-- ========== CUB PHASE ========== -->
 <section id="cub">
   <h2>Cub Scout Phase (Grades K–5 / Ages ~5–11)</h2>
-  <p class="intro">Each rank equivalent requires <strong>6 required adventures</strong> (one in each focus area) + <strong>2 electives</strong>. Focus areas: Character/Leadership, Outdoors, Personal Fitness, Citizenship, Safety/First Aid, Family/Reverence. Complete as a family. Emphasize fun, exploration, and adult partnership early; increase independence later.</p>
+  <p class="intro">Each rank equivalent requires <strong>6 required adventures</strong> (one in each focus area) + <strong>2 electives</strong>. Focus areas: Character/Leadership, Outdoors, Personal Fitness, Citizenship, Safety/First Aid, Family/Reverence. Complete as a family. Emphasize fun, exploration, and father-son partnership early; increase independence later.</p>
   <div data-section="cub"></div>
   <p class="note"><strong>SAFE Checklist reminder:</strong> Safety-Awareness, First-Aid, Emergency-planning, Communications — review before every outing.</p>
 </section>
@@ -314,7 +314,7 @@
 <!-- ========== SCOUT TO FIRST CLASS ========== -->
 <section id="scout-ranks">
   <h2>Scouts BSA Skill Ranks (Scout → First Class)</h2>
-  <p class="intro">Requirements may be worked on simultaneously but ranks are earned in sequence. Emphasize demonstration and teaching others. Log nights camped and miles in Running Totals. Scouts can overlap where sensible.</p>
+  <p class="intro">Requirements may be worked on simultaneously but ranks are earned in sequence. Emphasize demonstration and teaching others. Log nights camped and miles in Running Totals. Boys can overlap where sensible.</p>
   <div data-section="scout-ranks"></div>
 </section>
 
@@ -335,9 +335,9 @@
 <!-- ========== EAGLE PROJECT ========== -->
 <section id="project">
   <h2>Eagle Leadership Service Project</h2>
-  <p class="intro"><strong>This is the non-negotiable capstone.</strong> The scout plans, develops, and gives leadership to others in a project that helps a religious institution, school, or community (not Scouting itself). Real scope required: identify need → written proposal → approvals → execute while leading others → document with before/after, hours, photos, lessons learned, final report.</p>
-  <p class="note">Pick a scout to see and edit their project. A stage counts as done once it has a date.</p>
-  <div class="tabs" id="projectTabs" role="tablist" aria-label="Scout"></div>
+  <p class="intro"><strong>This is the non-negotiable capstone.</strong> The Scout plans, develops, and gives leadership to others in a project that helps a religious institution, school, or community (not Scouting itself). Real scope required: identify need → written proposal → approvals → execute while leading others → document with before/after, hours, photos, lessons learned, final report.</p>
+  <p class="note">Pick a boy to see and edit his project. A stage counts as done once it has a date.</p>
+  <div class="tabs" id="projectTabs" role="tablist" aria-label="Boy"></div>
   <div class="table-wrap" id="projectTable"></div>
   <p class="note">Typical successful projects involve dozens of hours of leadership and work with tangible, lasting benefit (build something, organize an ongoing program, major restoration, educational campaign, etc.).</p>
 </section>
@@ -357,10 +357,10 @@
 
   <h3>Pacing</h3>
   <ul>
-    <li><strong>Cub phase:</strong> Roughly school-year aligned. One rank per year is ideal but flexible. For scouts starting late: compress earlier phases into a "Bridge" while working the current rank.</li>
-    <li><strong>Scouts BSA skill ranks (Scout → First Class):</strong> Ideally within 12–18 months of starting that phase. For scouts starting late: learn knots, first aid, and the Outdoor Code in the first 30 days to accelerate.</li>
+    <li><strong>Cub phase:</strong> Roughly school-year aligned. One rank per year is ideal but flexible. For boys starting late: compress earlier phases into a "Bridge" while working the current rank.</li>
+    <li><strong>Scouts BSA skill ranks (Scout → First Class):</strong> Ideally within 12–18 months of starting that phase. For boys starting late: learn knots, first aid, and the Outdoor Code in the first 30 days to accelerate.</li>
     <li><strong>Higher ranks (Star → Eagle):</strong> Take years of consistent effort. Do not rush. Fitness and camping nights accumulate over time. A 14-year-old starting fresh realistically needs 2–3 years.</li>
-    <li><strong>Overlap:</strong> Scouts can work on overlapping ranks simultaneously where sensible. First Class and Star requirements overlap significantly — leverage it.</li>
+    <li><strong>Overlap:</strong> Boys can work on overlapping ranks simultaneously where sensible. First Class and Star requirements overlap significantly — leverage it.</li>
     <li><strong>Starting late is okay:</strong> See the <a href="#overview">Gap Analysis</a> in the Overview. The course is designed for adaptation — real competence over checking boxes.</li>
   </ul>
 
@@ -384,12 +384,12 @@
     <li>Track cumulative totals in <a href="#totals">Running Totals</a>: nights camped, miles hiked, service hours</li>
   </ul>
 
-  <h3>Adapting for Several Scouts</h3>
+  <h3>Adapting for Several Boys</h3>
   <ul>
-    <li>Scouts teach each other — older scouts instruct younger ones on skills</li>
+    <li>Boys teach each other — older boys instruct younger ones on skills</li>
     <li>Group activities where possible (campouts, service projects, hikes)</li>
-    <li>Individual challenges where appropriate (each scout on their own rank ladder)</li>
-    <li>Scale for interests: electives can differ per scout</li>
+    <li>Individual challenges where appropriate (each boy on his own rank ladder)</li>
+    <li>Scale for interests: electives can differ per boy</li>
     <li>Urban vs rural adjustments: adapt outdoor activities to your local environment</li>
     <li>Special needs: modify requirements as needed — the spirit matters more than the letter</li>
   </ul>
@@ -398,7 +398,7 @@
 <!-- ========== COURTS OF HONOR ========== -->
 <section id="courts">
   <h2>Family Courts of Honor</h2>
-  <p class="intro">Hold a family ceremony when a rank equivalent is completed. Simple, meaningful, and memorable — these are the moments scouts will remember.</p>
+  <p class="intro">Hold a family ceremony when a rank equivalent is completed. Simple, meaningful, and memorable — these are the moments boys will remember.</p>
   <h3>Plan the Next Court of Honor</h3>
   <div class="table-wrap" id="courtPlan"></div>
   <h3>Court of Honor Log</h3>
@@ -439,7 +439,7 @@
 
   <h3>Tracking Tips</h3>
   <ul>
-    <li>Print this page or save as PDF after filling in key fields. Hide other scouts with the chips first to print a single scout's record.</li>
+    <li>Print this page or save as PDF after filling in key fields. Hide the other boys with the chips first to print a single boy's record.</li>
     <li>Download a backup file regularly and keep it somewhere safe (cloud drive, email to yourself).</li>
     <li>To track on a second device, download a backup on one and restore it on the other.</li>
   </ul>
@@ -454,7 +454,7 @@
 
 <footer>
   <p>Home Scouting Tracker — Cub to Eagle Equivalent<br>
-  Designed for deliberate, high-standard, parent-led instruction.<br>
+  Designed for deliberate, high-standard, father-led instruction.<br>
   Competence • Character • Leadership • Service</p>
   <p style="font-size:0.8rem; margin-top:0.8rem;">This is an independent educational tool and is not affiliated with, endorsed by, or official material of Scouting America / Boy Scouts of America.</p>
 </footer>
@@ -534,7 +534,7 @@ const CURRICULUM = [
     ]},
     { id: 'bear', name: 'Bear Equivalent', short: 'Bear', ages: 'Grade 3 · ages ~8–9', badge: 'Bear Claws style',
       blurb: 'Increase independence: tool use (knife/saw/ax under close supervision), more advanced camping/cooking, nature identification, service projects with measurable impact, fitness challenges, citizenship. Safety includes first-aid basics and personal protection.', reqs: [
-      { id: 'character', text: 'Character / Leadership', detail: 'Increased independence, teaching younger siblings' },
+      { id: 'character', text: 'Character / Leadership', detail: 'Increased independence, teaching younger brothers' },
       { id: 'outdoors', text: 'Outdoors + Tools', detail: 'Knife/saw/ax under close supervision, advanced camping/cooking, nature ID' },
       { id: 'fitness', text: 'Personal Fitness', detail: 'Challenges with measurable improvement' },
       { id: 'citizenship', text: 'Citizenship', detail: 'Service project with measurable impact; local community awareness' },
@@ -611,7 +611,7 @@ const CURRICULUM = [
       { id: 'conference', text: 'Conference + review' },
     ]},
     { id: 'first', name: 'First Class Rank Equivalent', short: 'First Class',
-      note: '10 activities (≥6 outdoor, ≥3 overnight). By First Class, the scout should be a competent outdoor operator: pack, camp, cook, navigate, treat basic injuries, lead small tasks, and live the Oath and Law.', reqs: [
+      note: '10 activities (≥6 outdoor, ≥3 overnight). By First Class, the Scout should be a competent outdoor operator: pack, camp, cook, navigate, treat basic injuries, lead small tasks, and live the Oath and Law.', reqs: [
       { id: 'activities', text: '10 separate activities (≥6 outdoor, ≥3 overnight)' },
       { id: 'navigation', text: 'Advanced navigation / orienteering (GPS optional)' },
       { id: 'weather', text: 'Weather knowledge' },
@@ -727,7 +727,7 @@ const uid = () => Math.random().toString(36).slice(2, 9);
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 function newScout(i) {
-  return { id: uid(), name: `Scout ${i + 1}`, dob: '', color: COLORS[i % COLORS.length], gaps: '', plan: '' };
+  return { id: uid(), name: `Boy ${i + 1}`, dob: '', color: COLORS[i % COLORS.length], gaps: '', plan: '' };
 }
 
 function defaultState() {
@@ -788,7 +788,7 @@ function set(path, v) { const r = resolve(path, true); if (r) r.obj[r.key] = v; 
 /* =====================================================================
    HELPERS
    ===================================================================== */
-const nameOf = s => (s && s.name.trim()) || 'Unnamed scout';
+const nameOf = s => (s && s.name.trim()) || 'Unnamed boy';
 const scoutById = id => state.scouts.find(s => s.id === id);
 
 function ageOf(dob) {
@@ -821,7 +821,7 @@ const fText = (path, ph, label) => `<input type="text" ${fieldAttrs(path, label 
 const fDate = (path, label) => `<input type="date" ${fieldAttrs(path, label)} value="${esc(get(path))}">`;
 const fArea = (path, ph, label) => `<textarea ${fieldAttrs(path, label || ph)} placeholder="${esc(ph)}">${esc(get(path))}</textarea>`;
 const fNum = (path, label) => `<input type="number" min="0" step="any" inputmode="decimal" ${fieldAttrs(path, label)} value="${esc(get(path))}">`;
-const fScout = (path, label) => `<select ${fieldAttrs(path, label)}><option value="">— Scout —</option>${state.scouts.map(s =>
+const fScout = (path, label) => `<select ${fieldAttrs(path, label)}><option value="">— Boy —</option>${state.scouts.map(s =>
   `<option value="${s.id}" data-name-of="${s.id}"${get(path) === s.id ? ' selected' : ''}>${esc(nameOf(s))}</option>`).join('')}</select>`;
 const scoutHead = (s, extra = '') => `<th scope="col" class="s-col s-${s.id}" data-color-of="${s.id}" style="--c:${esc(s.color)}"><span data-name-of="${s.id}">${esc(nameOf(s))}</span>${extra}</th>`;
 
@@ -856,7 +856,7 @@ function setBarHeight() { document.documentElement.style.setProperty('--bar-h', 
 function renderChips() {
   $('#scoutChips').innerHTML = '<span class="chips-label">Show:</span>' + state.scouts.map(s => {
     const off = state.hidden.includes(s.id);
-    return `<button type="button" class="chip${off ? ' off' : ''}" data-action="toggle-scout" data-id="${s.id}" aria-pressed="${!off}" data-color-of="${s.id}" style="--c:${esc(s.color)}" title="Show/hide this scout's column"><span class="dot"></span><span data-name-of="${s.id}">${esc(nameOf(s))}</span></button>`;
+    return `<button type="button" class="chip${off ? ' off' : ''}" data-action="toggle-scout" data-id="${s.id}" aria-pressed="${!off}" data-color-of="${s.id}" style="--c:${esc(s.color)}" title="Show/hide his column"><span class="dot"></span><span data-name-of="${s.id}">${esc(nameOf(s))}</span></button>`;
   }).join('');
 }
 
@@ -867,8 +867,8 @@ function renderScouts() {
     return `<div class="scout-card" data-color-of="${s.id}" style="--c:${esc(s.color)}">
       <div class="scout-card-top">
         <input type="color" class="swatch" ${fieldAttrs(p + '/color', 'Color')} value="${esc(s.color)}" title="Pick a color">
-        <input type="text" class="scout-name" ${fieldAttrs(p + '/name', 'Scout name')} value="${esc(s.name)}" placeholder="Scout's name">
-        ${canRemove ? `<button type="button" class="icon-btn" data-action="remove-scout" data-id="${s.id}" title="Remove scout" aria-label="Remove scout">✕</button>` : ''}
+        <input type="text" class="scout-name" ${fieldAttrs(p + '/name', 'Boy\'s name')} value="${esc(s.name)}" placeholder="Boy's name">
+        ${canRemove ? `<button type="button" class="icon-btn" data-action="remove-scout" data-id="${s.id}" title="Remove boy" aria-label="Remove boy">✕</button>` : ''}
       </div>
       <label class="field"><span>Birthdate</span>${fDate(p + '/dob', 'Birthdate')}</label>
       <p class="age" data-age-of="${s.id}"></p>
@@ -891,7 +891,7 @@ function renderRank(rank) {
     }).join('');
     return `<tr><th scope="row" class="req-col"><span class="req-text">${esc(r.text)}</span>${r.detail ? `<span class="detail">${esc(r.detail)}</span>` : ''}</th>${cells}</tr>`;
   }).join('');
-  const sign = scouts.map(s => `<td class="cell s-${s.id}">${fText(`checks/${rank.id}.__signoff/${s.id}/note`, 'Name / initials', `${nameOf(s)} — ${rank.short} signed off by`)}</td>`).join('');
+  const sign = scouts.map(s => `<td class="cell s-${s.id}">${fText(`checks/${rank.id}.__signoff/${s.id}/note`, 'Dad / initials', `${nameOf(s)} — ${rank.short} signed off by`)}</td>`).join('');
   const intro = (rank.badge || rank.blurb) ? `<p>${rank.badge ? `<span class="badge">${esc(rank.badge)}</span> ` : ''}${esc(rank.blurb || '')}</p>` : '';
   return `<div class="rank" id="rank-${rank.id}">
     <div class="phase-overview"><h3>${esc(rank.name)}${rank.ages ? ` <span class="ages">${esc(rank.ages)}</span>` : ''}</h3>${intro}</div>
@@ -947,15 +947,15 @@ function renderReflections() {
     const p = `reflections/${r.id}`;
     const law = LAW.map(pt => `<tr><th scope="row" class="req-col">${pt}</th><td>${fArea(`${p}/law/${pt}/show`, '', `${pt}: how did I show it?`)}</td><td>${fArea(`${p}/law/${pt}/better`, '', `${pt}: how could I do better?`)}</td></tr>`).join('');
     return `<details class="reflection-box"${i === 0 ? ' open' : ''}>
-      <summary><span data-text="${p}/date">${esc(r.date) || 'No date'}</span> · <span data-text-scout="${p}/scout">${esc(r.scout ? nameOf(scoutById(r.scout)) : 'No scout')}</span> · <span data-text="${p}/activity">${esc(r.activity) || 'Untitled activity'}</span></summary>
+      <summary><span data-text="${p}/date">${esc(r.date) || 'No date'}</span> · <span data-text-scout="${p}/scout">${esc(r.scout ? nameOf(scoutById(r.scout)) : 'No boy')}</span> · <span data-text="${p}/activity">${esc(r.activity) || 'Untitled activity'}</span></summary>
       <div class="form-grid">
         <label class="field"><span>Date</span>${fDate(p + '/date', 'Date')}</label>
-        <label class="field"><span>Scout</span>${fScout(p + '/scout', 'Scout')}</label>
+        <label class="field"><span>Boy</span>${fScout(p + '/scout', 'Boy')}</label>
         <label class="field"><span>Activity / rank</span>${fText(p + '/activity', 'e.g. Tenderfoot campout', 'Activity or rank')}</label>
       </div>
       <div class="table-wrap"><table><thead><tr><th scope="col" class="req-col">Oath/Law point</th><th scope="col">How did I show it today?</th><th scope="col">How could I do better?</th></tr></thead><tbody>${law}</tbody></table></div>
       <label class="field"><span>Duty to God / family discussion</span>${fArea(p + '/duty', '', 'Duty to God / family discussion')}</label>
-      <label class="field"><span>Parent / mentor note</span>${fArea(p + '/note', '', 'Parent or mentor note')}</label>
+      <label class="field"><span>Father's note</span>${fArea(p + '/note', '', 'Father\'s note')}</label>
       <button type="button" class="btn danger" data-action="delete-reflection" data-id="${r.id}">Delete reflection</button>
     </details>`;
   }).join('');
@@ -965,18 +965,18 @@ function renderCourt() {
   const c = 'court';
   $('#courtPlan').innerHTML = `<table><thead><tr><th scope="col" class="req-col">Element</th><th scope="col">Details</th></tr></thead><tbody>
     <tr><th scope="row" class="req-col">Date &amp; setting</th><td><div class="form-grid">${fDate(c + '/date', 'Court of Honor date')}${fText(c + '/setting', 'Location / outdoor setting')}</div></td></tr>
-    <tr><th scope="row" class="req-col">Scout honored</th><td><div class="form-grid">${fScout(c + '/scout', 'Scout honored')}${fText(c + '/rank', 'Rank equivalent completed')}</div></td></tr>
+    <tr><th scope="row" class="req-col">Boy honored</th><td><div class="form-grid">${fScout(c + '/scout', 'Boy honored')}${fText(c + '/rank', 'Rank equivalent completed')}</div></td></tr>
     <tr><th scope="row" class="req-col">Guest speakers</th><td>${fText(c + '/guests', 'Other adults, family, mentors')}</td></tr>
-    <tr><th scope="row" class="req-col">Program elements</th><td><ul style="margin:0"><li>Welcome and explanation of the rank</li><li>Scout shares what they learned (teach-back)</li><li>Recitation of Oath/Law</li><li>Certificate or recognition card</li><li>Special meal or treat</li><li>Outdoor recognition (campsite ceremony if possible)</li><li>Family photo</li></ul></td></tr>
-    <tr><th scope="row" class="req-col">Parent's remarks</th><td>${fArea(c + '/remarks', "What this means, what you're proud of, expectations going forward")}</td></tr>
-    <tr><th scope="row" class="req-col">Signatures</th><td><div class="form-grid">${fText(c + '/sigScout', 'Scout')}${fText(c + '/sigParent', 'Parent')}${fText(c + '/sigGuest', 'Guest')}</div></td></tr>
+    <tr><th scope="row" class="req-col">Program elements</th><td><ul style="margin:0"><li>Welcome and explanation of the rank</li><li>Boy shares what he learned (teach-back)</li><li>Recitation of Oath/Law</li><li>Certificate or recognition card</li><li>Special meal or treat</li><li>Outdoor recognition (campsite ceremony if possible)</li><li>Family photo</li></ul></td></tr>
+    <tr><th scope="row" class="req-col">Father's remarks</th><td>${fArea(c + '/remarks', "What this means, what you're proud of, expectations going forward")}</td></tr>
+    <tr><th scope="row" class="req-col">Signatures</th><td><div class="form-grid">${fText(c + '/sigScout', 'Boy')}${fText(c + '/sigParent', 'Father')}${fText(c + '/sigGuest', 'Guest')}</div></td></tr>
   </tbody></table>`;
 
   const rows = state.courtLog.map(e => {
     const p = `courtLog/${e.id}`;
-    return `<tr><td>${fDate(p + '/date', 'Date')}</td><td>${fScout(p + '/scout', 'Scout')}</td><td>${fText(p + '/rank', '', 'Rank')}</td><td>${fText(p + '/guest', '', 'Guest speaker')}</td><td>${fText(p + '/meal', '', 'Special meal')}</td><td>${fText(p + '/notes', '', 'Notes')}</td><td><button type="button" class="icon-btn" data-action="delete-court" data-id="${e.id}" aria-label="Delete entry" title="Delete entry">✕</button></td></tr>`;
+    return `<tr><td>${fDate(p + '/date', 'Date')}</td><td>${fScout(p + '/scout', 'Boy')}</td><td>${fText(p + '/rank', '', 'Rank')}</td><td>${fText(p + '/guest', '', 'Guest speaker')}</td><td>${fText(p + '/meal', '', 'Special meal')}</td><td>${fText(p + '/notes', '', 'Notes')}</td><td><button type="button" class="icon-btn" data-action="delete-court" data-id="${e.id}" aria-label="Delete entry" title="Delete entry">✕</button></td></tr>`;
   }).join('') || '<tr><td colspan="7" class="empty">No Courts of Honor logged yet.</td></tr>';
-  $('#courtLog').innerHTML = `<table><thead><tr><th scope="col" style="width:9.5rem">Date</th><th scope="col">Scout</th><th scope="col">Rank</th><th scope="col">Guest speaker</th><th scope="col">Special meal</th><th scope="col">Notes</th><th scope="col" style="width:2rem"></th></tr></thead><tbody>${rows}</tbody></table>`;
+  $('#courtLog').innerHTML = `<table><thead><tr><th scope="col" style="width:9.5rem">Date</th><th scope="col">Boy</th><th scope="col">Rank</th><th scope="col">Guest speaker</th><th scope="col">Special meal</th><th scope="col">Notes</th><th scope="col" style="width:2rem"></th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 function applyHidden() {
@@ -1071,7 +1071,7 @@ function onField(e) {
     if (field === 'color') $$(`[data-color-of="${sel(id)}"]`).forEach(n => n.style.setProperty('--c', v));
   }
   $$(`[data-text="${sel(path)}"]`).forEach(n => { n.textContent = v || (parts[parts.length - 1] === 'date' ? 'No date' : 'Untitled activity'); });
-  $$(`[data-text-scout="${sel(path)}"]`).forEach(n => { n.textContent = v ? nameOf(scoutById(v)) : 'No scout'; });
+  $$(`[data-text-scout="${sel(path)}"]`).forEach(n => { n.textContent = v ? nameOf(scoutById(v)) : 'No boy'; });
   updateProgress();
   scheduleSave();
 }
@@ -1092,7 +1092,7 @@ const actions = {
   'remove-scout'(id) {
     const s = scoutById(id);
     if (!s || state.scouts.length <= 1) return;
-    if (!confirm(`Remove ${nameOf(s)}? All of their checkmarks, dates, and notes will be deleted.`)) return;
+    if (!confirm(`Remove ${nameOf(s)}? All of his checkmarks, dates, and notes will be deleted.`)) return;
     state.scouts = state.scouts.filter(x => x.id !== id);
     Object.values(state.checks).forEach(row => { delete row[id]; });
     delete state.totals[id]; delete state.projects[id];
@@ -1137,7 +1137,7 @@ const actions = {
   },
   import() { $('#importFile').click(); },
   reset() {
-    if (!confirm('Start over? This erases every scout, checkmark, and note in this browser. Download a backup first if you might want them back.')) return;
+    if (!confirm('Start over? This erases every boy, checkmark, and note in this browser. Download a backup first if you might want them back.')) return;
     state = defaultState();
     state.tourDone = true;
     renderAll(); saveNow();
@@ -1183,13 +1183,13 @@ window.addEventListener('pagehide', () => { if (saveTimer) saveNow(); });
    ===================================================================== */
 const TOUR = [
   { title: 'Welcome to your Home Scouting Tracker',
-    body: '<p>This page guides a family through a Cub Scout → Eagle Scout equivalent path at home.</p><p>Everything you enter <strong>saves automatically in this browser</strong> — nothing is uploaded anywhere. This one-minute tour covers the essentials.</p>' },
-  { target: '#scoutCards', title: 'Set up your scouts',
-    body: '<p>Each card is one scout. Type a name, pick a color, and add a birthdate — the card then suggests a starting track for their age.</p><p>Use <em>Gaps</em> and <em>Bridge plan</em> to note what an older scout missed and how they will catch up.</p>' },
-  { target: '#addScoutBtn', title: 'Add more scouts',
-    body: '<p>Track up to 8 scouts. Each one gets their own column in every requirement table.</p>' },
+    body: '<p>This page helps a father lead his sons through a Cub Scout → Eagle Scout equivalent path at home.</p><p>Everything you enter <strong>saves automatically in this browser</strong> — nothing is uploaded anywhere. This one-minute tour covers the essentials.</p>' },
+  { target: '#scoutCards', title: 'Set up your boys',
+    body: '<p>Each card is one boy. Type a name, pick a color, and add a birthdate — the card then suggests a starting track for his age.</p><p>Use <em>Gaps</em> and <em>Bridge plan</em> to note what an older boy missed and how he will catch up.</p>' },
+  { target: '#addScoutBtn', title: 'Add more boys',
+    body: '<p>Track up to 8 boys. Each one gets his own column in every requirement table.</p>' },
   { target: '#scoutChips', title: 'Show only who matters',
-    body: '<p>Click a name to hide or show that scout\'s column everywhere — handy when an older scout has no Cub requirements left.</p><p>Hide everyone else before printing to get a single scout\'s record.</p>' },
+    body: '<p>Click a name to hide or show that boy\'s column everywhere — handy when an older boy has no Cub requirements left.</p><p>Hide everyone else before printing to get a single boy\'s record.</p>' },
   { target: '#dashboard', title: 'Progress at a glance',
     body: '<p>Bars fill in as you check off requirements. Click any rank name to jump straight to its table.</p>' },
   { target: '#rank-foundations .table-wrap', title: 'Sign off requirements',
@@ -1201,7 +1201,7 @@ const TOUR = [
   { target: '#printBtn', title: 'Print or save as PDF',
     body: '<p>Prints the whole tracker with your entries filled in, ready for a binder.</p>' },
   { target: '#tourBtn', title: 'You\'re ready',
-    body: '<p>Start with <strong>Foundations</strong> — every scout works through them together.</p><p>You can replay this tour any time from here.</p>' },
+    body: '<p>Start with <strong>Foundations</strong> — all the boys work through them together, with Dad.</p><p>You can replay this tour any time from here.</p>' },
 ];
 let tourIdx = -1;
 
