@@ -806,7 +806,7 @@ function ageOf(dob) {
 
 function monthsUntil18(dob) {
   const b = new Date(dob + 'T00:00:00'), t = new Date();
-  return (b.getFullYear() + 18 - t.getFullYear()) * 12 + (b.getMonth() - t.getMonth()) - (t.getDate() >= b.getDate() ? 0 : 1);
+  return (b.getFullYear() + 18 - t.getFullYear()) * 12 + (b.getMonth() - t.getMonth()) - (t.getDate() > b.getDate() ? 1 : 0);
 }
 
 function suggestedTrack(age) {

@@ -1,8 +1,7 @@
 import Foundation
 
-/// Keeps the tracker's JSON in a real file in Application Support. Unlike web
-/// view storage, this can't be evicted by WebKit, and it is included in the
-/// device's normal iPhone/iPad backups.
+/// Keeps the tracker's JSON in a file in Application Support, which is included
+/// in the device's normal iPhone/iPad backups.
 struct TrackerStore {
     let fileURL: URL
 
@@ -24,5 +23,10 @@ struct TrackerStore {
     func save(_ json: String) throws {
         try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         try Data(json.utf8).write(to: fileURL, options: .atomic)
+    }
+
+    func setAsideUnreadableFile() {
+        let copy = fileURL.deletingLastPathComponent().appendingPathComponent("tracker-unreadable-\(UUID().uuidString).json")
+        try? FileManager.default.moveItem(at: fileURL, to: copy)
     }
 }
