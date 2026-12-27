@@ -64,6 +64,22 @@ Data is still stored only in each visitor's browser. A hosted copy doesn't share
 
 ---
 
+## iPhone and iPad app
+
+The [`ios/`](ios/) folder has a small native app that wraps the same `index.html`, so changes to the tracker or its curriculum show up in both. It needs iOS 16 or later and has no third-party dependencies.
+
+1. Install Xcode from the Mac App Store, then open `ios/HomeScouting.xcodeproj`.
+2. Select the **HomeScouting** target. Under **Signing & Capabilities**, choose your team. If you aren't the repo owner, change the bundle identifier to something unique.
+3. Pick a simulator or your connected device and press **Run**.
+
+With a free Apple ID, an app installed this way stops opening after 7 days until you run it from Xcode again. A paid Apple Developer membership removes that limit.
+
+To run the unit tests, press **⌘U** in Xcode. GitHub Actions also runs them on every pull request that changes the app or `index.html`.
+
+The app has its own data, separate from any browser. To move existing progress over, click **Back up** in the browser, send the file to your device, and use **Restore from backup…** in the app. Deleting the app deletes its data.
+
+---
+
 ## How your data is stored
 
 Everything is saved in your browser's `localStorage`. Nothing is sent anywhere.
