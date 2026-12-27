@@ -225,7 +225,7 @@
 
   <div class="panel" id="dataPanel">
     <h4 style="margin-top:0">Your data</h4>
-    <p>Everything saves automatically in <strong>this browser on this device</strong> — nothing is uploaded anywhere. Clearing browser data, switching browsers, or moving this file can make it disappear, so download a backup now and then. <span id="backupNote"></span></p>
+    <p>Everything saves automatically in <strong><span id="placeName">this browser</span> on this device</strong> — nothing is uploaded anywhere. <span id="lossNote">Clearing browser data, switching browsers, or moving this file</span> can make it disappear, so download a backup now and then. <span id="backupNote"></span></p>
     <div class="row-actions">
       <button type="button" class="btn primary" data-action="export">Download backup</button>
       <button type="button" class="btn" data-action="import">Restore from backup…</button>
@@ -714,6 +714,9 @@ const LAW = ['Trustworthy', 'Loyal', 'Helpful', 'Friendly', 'Courteous', 'Kind',
 const COLORS = ['#2563EB', '#7C3AED', '#059669', '#D97706', '#DC2626', '#0891B2', '#DB2777', '#4D7C0F'];
 const MAX_SCOUTS = 8;
 const STORAGE_KEY = 'home-scouting-tracker:v1';
+// The iOS app (see ios/) sets this flag before the page loads.
+const IN_APP = !!window.HomeScoutingApp;
+const PLACE = IN_APP ? 'this app' : 'this browser';
 const ALL_RANKS = CURRICULUM.flatMap(s => s.ranks);
 
 /* =====================================================================
@@ -758,7 +761,7 @@ function saveNow() {
   clearTimeout(saveTimer); saveTimer = null;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    setStatus('✓ Saved in this browser');
+    setStatus(`✓ Saved in ${PLACE}`);
   } catch (e) {
     setStatus('⚠ Not saving here — use Back up', true);
   }
@@ -1137,7 +1140,7 @@ const actions = {
   },
   import() { $('#importFile').click(); },
   reset() {
-    if (!confirm('Start over? This erases every boy, checkmark, and note in this browser. Download a backup first if you might want them back.')) return;
+    if (!confirm(`Start over? This erases every boy, checkmark, and note in ${PLACE}. Download a backup first if you might want them back.`)) return;
     state = defaultState();
     state.tourDone = true;
     renderAll(); saveNow();
@@ -1166,7 +1169,7 @@ $('#importFile').addEventListener('change', e => {
     try { data = JSON.parse(reader.result); } catch (err) { alert('That file is not a valid backup (could not read JSON).'); return; }
     if (!data || !Array.isArray(data.scouts) || !data.scouts.length) { alert('That file does not look like a Home Scouting Tracker backup.'); return; }
     const names = data.scouts.map(s => s.name || 'Unnamed').join(', ');
-    if (!confirm(`Replace everything in this browser with the backup for: ${names}?`)) return;
+    if (!confirm(`Replace everything in ${PLACE} with the backup for: ${names}?`)) return;
     state = normalize(data);
     state.tourDone = true;
     renderAll(); saveNow();
@@ -1183,7 +1186,7 @@ window.addEventListener('pagehide', () => { if (saveTimer) saveNow(); });
    ===================================================================== */
 const TOUR = [
   { title: 'Welcome to your Home Scouting Tracker',
-    body: '<p>This page helps a father lead his sons through a Cub Scout → Eagle Scout equivalent path at home.</p><p>Everything you enter <strong>saves automatically in this browser</strong> — nothing is uploaded anywhere. This one-minute tour covers the essentials.</p>' },
+    body: '<p>This tracker helps a father lead his sons through a Cub Scout → Eagle Scout equivalent path at home.</p><p>Everything you enter <strong>saves automatically in ' + PLACE + '</strong> — nothing is uploaded anywhere. This one-minute tour covers the essentials.</p>' },
   { target: '#scoutCards', title: 'Set up your boys',
     body: '<p>Each card is one boy. Type a name, pick a color, and add a birthdate — the card then suggests a starting track for his age.</p><p>Use <em>Gaps</em> and <em>Bridge plan</em> to note what an older boy missed and how he will catch up.</p>' },
   { target: '#addScoutBtn', title: 'Add more boys',
@@ -1197,7 +1200,7 @@ const TOUR = [
   { target: '#mainNav', title: 'Jump between sections',
     body: '<p>Foundations through the Eagle project, plus Oath &amp; Law reflections, Courts of Honor, guidance, and resources.</p>' },
   { target: '#dataPanel', title: 'Back up your data',
-    body: '<p>Your progress lives only in this browser. <strong>Download a backup now and then</strong> — and use <em>Restore</em> to move it to another computer or browser.</p>' },
+    body: '<p>Your progress lives only in ' + PLACE + '. <strong>Download a backup now and then</strong> — and use <em>Restore</em> to move it to another device.</p>' },
   { target: '#printBtn', title: 'Print or save as PDF',
     body: '<p>Prints the whole tracker with your entries filled in, ready for a binder.</p>' },
   { target: '#tourBtn', title: 'You\'re ready',
@@ -1268,11 +1271,16 @@ function positionTour() {
   Object.assign(pop.style, { top: `${pt}px`, left: `${pl}px` });
 }
 window.addEventListener('resize', () => { setBarHeight(); positionTour(); });
+new ResizeObserver(setBarHeight).observe($('#bar'));
 window.addEventListener('scroll', positionTour, { passive: true });
 
 /* =====================================================================
    INIT
    ===================================================================== */
+if (IN_APP) {
+  $('#placeName').textContent = PLACE;
+  $('#lossNote').textContent = 'Deleting the app or losing this device';
+}
 renderAll();
 saveNow();
 if (!state.tourDone) setTimeout(startTour, 400);
