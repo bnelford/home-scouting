@@ -5,94 +5,76 @@
 	};
 	objectVersion = 56;
 	objects = {
+
+/* Begin PBXBuildFile section */
+		0DE606548A61775F67A19B77 /* TrackerViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB349164D7BB0D73627F0B8 /* TrackerViewControllerTests.swift */; };
+		A10000000000000000000200 /* HomeScoutingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000100 /* HomeScoutingApp.swift */; };
+		A10000000000000000000201 /* TrackerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000101 /* TrackerViewController.swift */; };
+		A10000000000000000000202 /* TrackerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000102 /* TrackerStore.swift */; };
+		A10000000000000000000203 /* Bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000103 /* Bridge.js */; };
+		A10000000000000000000204 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000104 /* Assets.xcassets */; };
+		A10000000000000000000206 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000106 /* index.html */; };
+		D48CAD82309ECCF7E7711325 /* TrackerStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31E89D489C7FDD9084301374 /* TrackerStoreTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4E8AF11D9FD3B359181891F1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000002;
+			remoteInfo = HomeScouting;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		31E89D489C7FDD9084301374 /* TrackerStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrackerStoreTests.swift; sourceTree = "<group>"; };
+		7D4CBB16C9C015BAA9110CDC /* HomeScoutingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HomeScoutingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9BB349164D7BB0D73627F0B8 /* TrackerViewControllerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrackerViewControllerTests.swift; sourceTree = "<group>"; };
+		A10000000000000000000006 /* HomeScouting.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HomeScouting.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000100 /* HomeScoutingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeScoutingApp.swift; sourceTree = "<group>"; };
-		A10000000000000000000200 /* HomeScoutingApp.swift */ = {isa = PBXBuildFile; fileRef = A10000000000000000000100 /* HomeScoutingApp.swift */; };
 		A10000000000000000000101 /* TrackerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerViewController.swift; sourceTree = "<group>"; };
-		A10000000000000000000201 /* TrackerViewController.swift */ = {isa = PBXBuildFile; fileRef = A10000000000000000000101 /* TrackerViewController.swift */; };
 		A10000000000000000000102 /* TrackerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerStore.swift; sourceTree = "<group>"; };
-		A10000000000000000000202 /* TrackerStore.swift */ = {isa = PBXBuildFile; fileRef = A10000000000000000000102 /* TrackerStore.swift */; };
 		A10000000000000000000103 /* Bridge.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Bridge.js; sourceTree = "<group>"; };
-		A10000000000000000000203 /* Bridge.js */ = {isa = PBXBuildFile; fileRef = A10000000000000000000103 /* Bridge.js */; };
 		A10000000000000000000104 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A10000000000000000000204 /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = A10000000000000000000104 /* Assets.xcassets */; };
 		A10000000000000000000105 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A10000000000000000000106 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = index.html; path = ../index.html; sourceTree = SOURCE_ROOT; };
-		A10000000000000000000206 /* index.html */ = {isa = PBXBuildFile; fileRef = A10000000000000000000106 /* index.html */; };
-		A10000000000000000000020 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_TESTABILITY = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				ONLY_ACTIVE_ARCH = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-			};
-			name = Debug;
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8FFAE521452146FAC9FAFB07 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A10000000000000000000021 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
+		A10000000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A10000000000000000000022 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = HomeScouting/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bnelford.homescouting;
-				PRODUCT_NAME = HomeScouting;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		A10000000000000000000023 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = HomeScouting/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bnelford.homescouting;
-				PRODUCT_NAME = HomeScouting;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		A10000000000000000000003 /* Main */ = {
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4DD1B09B50969D9918C4184A /* HomeScoutingTests */ = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000004,
-				A10000000000000000000005,
+				31E89D489C7FDD9084301374 /* TrackerStoreTests.swift */,
+				9BB349164D7BB0D73627F0B8 /* TrackerViewControllerTests.swift */,
+			);
+			name = HomeScoutingTests;
+			path = HomeScoutingTests;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000004 /* HomeScouting */,
+				A10000000000000000000005 /* Products */,
+				4DD1B09B50969D9918C4184A /* HomeScoutingTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -113,30 +95,86 @@
 		A10000000000000000000005 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000006,
+				A10000000000000000000006 /* HomeScouting.app */,
+				7D4CBB16C9C015BAA9110CDC /* HomeScoutingTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		A10000000000000000000006 /* HomeScouting.app */ = {
-			isa = PBXFileReference;
-			explicitFileType = wrapper.application;
-			includeInIndex = 0;
-			path = HomeScouting.app;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		A10000000000000000000007 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				A10000000000000000000200 /* HomeScoutingApp.swift */,
-				A10000000000000000000201 /* TrackerViewController.swift */,
-				A10000000000000000000202 /* TrackerStore.swift */,
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		092AA94D04C23574FFD34C33 /* HomeScoutingTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DB1971BC5175F52302BD5641 /* Build configuration list for PBXNativeTarget "HomeScoutingTests" */;
+			buildPhases = (
+				9B7301BECCDB8672DBA71FE7 /* Sources */,
+				8FFAE521452146FAC9FAFB07 /* Frameworks */,
+				899C958727185AE466F89A1C /* Resources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
+			buildRules = (
+			);
+			dependencies = (
+				FF1EB318FEF77EAE7ADB09BD /* PBXTargetDependency */,
+			);
+			name = HomeScoutingTests;
+			productName = HomeScoutingTests;
+			productReference = 7D4CBB16C9C015BAA9110CDC /* HomeScoutingTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		A10000000000000000000008 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
+		A10000000000000000000002 /* HomeScouting */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000000B /* Build configuration list for PBXNativeTarget "HomeScouting" */;
+			buildPhases = (
+				A10000000000000000000007 /* Sources */,
+				A10000000000000000000008 /* Frameworks */,
+				A10000000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HomeScouting;
+			productName = HomeScouting;
+			productReference = A10000000000000000000006 /* HomeScouting.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					092AA94D04C23574FFD34C33 = {
+						TestTargetID = A10000000000000000000002;
+					};
+				};
+			};
+			buildConfigurationList = A1000000000000000000000A /* Build configuration list for PBXProject "HomeScouting" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A10000000000000000000003;
+			productRefGroup = A10000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000002 /* HomeScouting */,
+				092AA94D04C23574FFD34C33 /* HomeScoutingTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		899C958727185AE466F89A1C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
@@ -146,69 +184,185 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000203 /* Bridge.js */,
-				A10000000000000000000204 /* Assets.xcassets */,
-				A10000000000000000000206 /* index.html */,
+				A10000000000000000000203 /* Bridge.js in Resources */,
+				A10000000000000000000204 /* Assets.xcassets in Resources */,
+				A10000000000000000000206 /* index.html in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A1000000000000000000000A /* Configurations */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A10000000000000000000020,
-				A10000000000000000000021,
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9B7301BECCDB8672DBA71FE7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D48CAD82309ECCF7E7711325 /* TrackerStoreTests.swift in Sources */,
+				0DE606548A61775F67A19B77 /* TrackerViewControllerTests.swift in Sources */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A1000000000000000000000B /* Configurations */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A10000000000000000000022,
-				A10000000000000000000023,
+		A10000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000200 /* HomeScoutingApp.swift in Sources */,
+				A10000000000000000000201 /* TrackerViewController.swift in Sources */,
+				A10000000000000000000202 /* TrackerStore.swift in Sources */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A10000000000000000000002 /* HomeScouting */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A1000000000000000000000B;
-			buildPhases = (
-				A10000000000000000000007,
-				A10000000000000000000008,
-				A10000000000000000000009,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FF1EB318FEF77EAE7ADB09BD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
 			name = HomeScouting;
-			productName = HomeScouting;
-			productReference = A10000000000000000000006;
-			productType = "com.apple.product-type.application";
+			target = A10000000000000000000002 /* HomeScouting */;
+			targetProxy = 4E8AF11D9FD3B359181891F1 /* PBXContainerItemProxy */;
 		};
-		A10000000000000000000001 /* Project object */ = {
-			isa = PBXProject;
-			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastUpgradeCheck = 1600;
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2530A66BBC5BBA8E1538DF43 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bnelford.homescouting.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HomeScouting.app/HomeScouting";
 			};
-			buildConfigurationList = A1000000000000000000000A;
-			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = en;
-			hasScannedForEncodings = 0;
-			knownRegions = (
-				en,
-				Base,
-			);
-			mainGroup = A10000000000000000000003;
-			productRefGroup = A10000000000000000000005;
-			projectDirPath = "";
-			projectRoot = "";
-			targets = (
-				A10000000000000000000002,
-			);
+			name = Debug;
 		};
+		8AB99B41026C9F4E77FBB1CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bnelford.homescouting.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HomeScouting.app/HomeScouting";
+			};
+			name = Release;
+		};
+		A10000000000000000000020 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A10000000000000000000021 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A10000000000000000000022 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HomeScouting/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bnelford.homescouting;
+				PRODUCT_NAME = HomeScouting;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A10000000000000000000023 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HomeScouting/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bnelford.homescouting;
+				PRODUCT_NAME = HomeScouting;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1000000000000000000000A /* Build configuration list for PBXProject "HomeScouting" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000020 /* Debug */,
+				A10000000000000000000021 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000000000000000000000B /* Build configuration list for PBXNativeTarget "HomeScouting" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000022 /* Debug */,
+				A10000000000000000000023 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DB1971BC5175F52302BD5641 /* Build configuration list for PBXNativeTarget "HomeScoutingTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8AB99B41026C9F4E77FBB1CE /* Release */,
+				2530A66BBC5BBA8E1538DF43 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
 	};
 	rootObject = A10000000000000000000001 /* Project object */;
 }

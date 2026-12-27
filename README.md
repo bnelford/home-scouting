@@ -74,6 +74,8 @@ The [`ios/`](ios/) folder has a small native app that wraps the same `index.html
 
 With a free Apple ID, an app installed this way stops opening after 7 days until you run it from Xcode again. A paid Apple Developer membership removes that limit.
 
+To run the unit tests, press **⌘U** in Xcode. GitHub Actions also runs them on every pull request that changes the app or `index.html`.
+
 The app has its own data, separate from any browser. To move existing progress over, click **Back up** in the browser, send the file to your device, and use **Restore from backup…** in the app. Deleting the app deletes its data.
 
 ---
