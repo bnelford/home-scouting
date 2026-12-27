@@ -71,6 +71,14 @@ The [`ios/`](ios/) folder has a native SwiftUI app. It needs iOS 17 or later and
 - **Shared with the website:** requirements (the constants at the top of the script in `index.html`) and the backup format. Edit a requirement once and rebuild the app; backups open in either.
 - **Separate:** the screens, and the Guide text in `ios/HomeScouting/Views/GuideView.swift`.
 
+| Boys | One boy | Sign-off | Journal |
+|---|---|---|---|
+| <img src="docs/ios-boys.png" alt="List of boys with current rank and progress" width="200"> | <img src="docs/ios-boy.png" alt="One boy's rank, totals, and progress" width="200"> | <img src="docs/ios-rank.png" alt="Foundations checklist with each boy's initials" width="200"> | <img src="docs/ios-journal.png" alt="Reflections and Courts of Honor" width="200"> |
+
+On iPad and the unfolded iPhone Duo, the list sits beside the details:
+
+<img src="docs/ios-ipad.png" alt="iPad with the list of boys beside one boy's progress" width="480">
+
 1. Install Xcode from the Mac App Store, then open `ios/HomeScouting.xcodeproj`.
 2. Select the **HomeScouting** target. Under **Signing & Capabilities**, choose your team. If you aren't the repo owner, change the bundle identifier to something unique.
 3. Pick a simulator or your connected device and press **Run**.
