@@ -7,14 +7,24 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0DE606548A61775F67A19B77 /* TrackerViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB349164D7BB0D73627F0B8 /* TrackerViewControllerTests.swift */; };
+		0E817DB3B5F5ECE97BA488E7 /* Tracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED975B76470E0EB338FB3345 /* Tracker.swift */; };
+		55A8481F0A339D9133CB261F /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = F456CC87500A4D7575F87B4B /* Components.swift */; };
+		7EBDB3C06E52908910CDFDE4 /* Curriculum.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACF5EF5033F167758E773791 /* Curriculum.swift */; };
+		84B877B52484C80E3ABF9F67 /* Day.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E7077301AA1D515A98798B7 /* Day.swift */; };
+		8D4AB5A755D54A7B0D22C291 /* BoysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7033DED706B262859DDA7E5C /* BoysView.swift */; };
+		8EBE72346DC09AE495208370 /* RanksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E059373B08A52471C088EC3 /* RanksView.swift */; };
+		96B4057D5ACE4A5DFFCFE351 /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B04CEC5C6F3538EF0B05666A /* GuideView.swift */; };
+		9F741EC33252374AF2FCE43B /* ProgressRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EAEC9BA62A383E247E119AE /* ProgressRecord.swift */; };
 		A10000000000000000000200 /* HomeScoutingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000100 /* HomeScoutingApp.swift */; };
-		A10000000000000000000201 /* TrackerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000101 /* TrackerViewController.swift */; };
-		A10000000000000000000202 /* TrackerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000102 /* TrackerStore.swift */; };
-		A10000000000000000000203 /* Bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000103 /* Bridge.js */; };
 		A10000000000000000000204 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000104 /* Assets.xcassets */; };
 		A10000000000000000000206 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000106 /* index.html */; };
+		A552716E2F38BC1A2852EB1A /* TrackerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89C7E219DE2E8C1C4C3782D9 /* TrackerStore.swift */; };
+		C5FD227598610D5CB47F13B6 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 172B5F7EA506CB32D866B46E /* SettingsView.swift */; };
+		D0B76FBDF432504526F04044 /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6891497279E526F37FA0E7B6 /* JSONValue.swift */; };
 		D48CAD82309ECCF7E7711325 /* TrackerStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31E89D489C7FDD9084301374 /* TrackerStoreTests.swift */; };
+		D5F38EA61ED640F1B9AA50FE /* CurriculumTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74343D310290109ECFBC0D5B /* CurriculumTests.swift */; };
+		F0920F7DA6BF093009BF59D6 /* JournalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BBB0D719239897E2B248D50 /* JournalView.swift */; };
+		FAAD1D72F0A960833D4EA7D8 /* TrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EA461D1B11879D264EB6975 /* TrackerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -28,17 +38,27 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0BBB0D719239897E2B248D50 /* JournalView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JournalView.swift; sourceTree = "<group>"; };
+		172B5F7EA506CB32D866B46E /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		2EAEC9BA62A383E247E119AE /* ProgressRecord.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProgressRecord.swift; sourceTree = "<group>"; };
 		31E89D489C7FDD9084301374 /* TrackerStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrackerStoreTests.swift; sourceTree = "<group>"; };
+		4EA461D1B11879D264EB6975 /* TrackerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrackerTests.swift; sourceTree = "<group>"; };
+		6891497279E526F37FA0E7B6 /* JSONValue.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
+		7033DED706B262859DDA7E5C /* BoysView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BoysView.swift; sourceTree = "<group>"; };
+		74343D310290109ECFBC0D5B /* CurriculumTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CurriculumTests.swift; sourceTree = "<group>"; };
 		7D4CBB16C9C015BAA9110CDC /* HomeScoutingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HomeScoutingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		9BB349164D7BB0D73627F0B8 /* TrackerViewControllerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrackerViewControllerTests.swift; sourceTree = "<group>"; };
+		7E7077301AA1D515A98798B7 /* Day.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Day.swift; sourceTree = "<group>"; };
+		89C7E219DE2E8C1C4C3782D9 /* TrackerStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrackerStore.swift; sourceTree = "<group>"; };
+		8E059373B08A52471C088EC3 /* RanksView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RanksView.swift; sourceTree = "<group>"; };
 		A10000000000000000000006 /* HomeScouting.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HomeScouting.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000100 /* HomeScoutingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeScoutingApp.swift; sourceTree = "<group>"; };
-		A10000000000000000000101 /* TrackerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerViewController.swift; sourceTree = "<group>"; };
-		A10000000000000000000102 /* TrackerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerStore.swift; sourceTree = "<group>"; };
-		A10000000000000000000103 /* Bridge.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Bridge.js; sourceTree = "<group>"; };
 		A10000000000000000000104 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A10000000000000000000105 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A10000000000000000000106 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = index.html; path = ../index.html; sourceTree = SOURCE_ROOT; };
+		ACF5EF5033F167758E773791 /* Curriculum.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Curriculum.swift; sourceTree = "<group>"; };
+		B04CEC5C6F3538EF0B05666A /* GuideView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GuideView.swift; sourceTree = "<group>"; };
+		ED975B76470E0EB338FB3345 /* Tracker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Tracker.swift; sourceTree = "<group>"; };
+		F456CC87500A4D7575F87B4B /* Components.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -59,11 +79,26 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1A2E905BA1EAD2BE31D9CE8B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				7033DED706B262859DDA7E5C /* BoysView.swift */,
+				F456CC87500A4D7575F87B4B /* Components.swift */,
+				B04CEC5C6F3538EF0B05666A /* GuideView.swift */,
+				0BBB0D719239897E2B248D50 /* JournalView.swift */,
+				8E059373B08A52471C088EC3 /* RanksView.swift */,
+				172B5F7EA506CB32D866B46E /* SettingsView.swift */,
+			);
+			name = Views;
+			path = Views;
+			sourceTree = "<group>";
+		};
 		4DD1B09B50969D9918C4184A /* HomeScoutingTests */ = {
 			isa = PBXGroup;
 			children = (
 				31E89D489C7FDD9084301374 /* TrackerStoreTests.swift */,
-				9BB349164D7BB0D73627F0B8 /* TrackerViewControllerTests.swift */,
+				74343D310290109ECFBC0D5B /* CurriculumTests.swift */,
+				4EA461D1B11879D264EB6975 /* TrackerTests.swift */,
 			);
 			name = HomeScoutingTests;
 			path = HomeScoutingTests;
@@ -82,12 +117,12 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000100 /* HomeScoutingApp.swift */,
-				A10000000000000000000101 /* TrackerViewController.swift */,
-				A10000000000000000000102 /* TrackerStore.swift */,
-				A10000000000000000000103 /* Bridge.js */,
 				A10000000000000000000104 /* Assets.xcassets */,
 				A10000000000000000000105 /* Info.plist */,
 				A10000000000000000000106 /* index.html */,
+				AB027BD3D328AB30B013238E /* Model */,
+				1A2E905BA1EAD2BE31D9CE8B /* Views */,
+				2EAEC9BA62A383E247E119AE /* ProgressRecord.swift */,
 			);
 			path = HomeScouting;
 			sourceTree = "<group>";
@@ -99,6 +134,19 @@
 				7D4CBB16C9C015BAA9110CDC /* HomeScoutingTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		AB027BD3D328AB30B013238E /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				ACF5EF5033F167758E773791 /* Curriculum.swift */,
+				7E7077301AA1D515A98798B7 /* Day.swift */,
+				6891497279E526F37FA0E7B6 /* JSONValue.swift */,
+				ED975B76470E0EB338FB3345 /* Tracker.swift */,
+				89C7E219DE2E8C1C4C3782D9 /* TrackerStore.swift */,
+			);
+			name = Model;
+			path = Model;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -184,7 +232,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000203 /* Bridge.js in Resources */,
 				A10000000000000000000204 /* Assets.xcassets in Resources */,
 				A10000000000000000000206 /* index.html in Resources */,
 			);
@@ -198,7 +245,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				D48CAD82309ECCF7E7711325 /* TrackerStoreTests.swift in Sources */,
-				0DE606548A61775F67A19B77 /* TrackerViewControllerTests.swift in Sources */,
+				D5F38EA61ED640F1B9AA50FE /* CurriculumTests.swift in Sources */,
+				FAAD1D72F0A960833D4EA7D8 /* TrackerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -207,8 +255,18 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000200 /* HomeScoutingApp.swift in Sources */,
-				A10000000000000000000201 /* TrackerViewController.swift in Sources */,
-				A10000000000000000000202 /* TrackerStore.swift in Sources */,
+				7EBDB3C06E52908910CDFDE4 /* Curriculum.swift in Sources */,
+				84B877B52484C80E3ABF9F67 /* Day.swift in Sources */,
+				D0B76FBDF432504526F04044 /* JSONValue.swift in Sources */,
+				0E817DB3B5F5ECE97BA488E7 /* Tracker.swift in Sources */,
+				A552716E2F38BC1A2852EB1A /* TrackerStore.swift in Sources */,
+				8D4AB5A755D54A7B0D22C291 /* BoysView.swift in Sources */,
+				55A8481F0A339D9133CB261F /* Components.swift in Sources */,
+				96B4057D5ACE4A5DFFCFE351 /* GuideView.swift in Sources */,
+				F0920F7DA6BF093009BF59D6 /* JournalView.swift in Sources */,
+				8EBE72346DC09AE495208370 /* RanksView.swift in Sources */,
+				C5FD227598610D5CB47F13B6 /* SettingsView.swift in Sources */,
+				9F741EC33252374AF2FCE43B /* ProgressRecord.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -265,7 +323,7 @@
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -281,7 +339,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
@@ -294,6 +352,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -303,7 +362,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bnelford.homescouting;
 				PRODUCT_NAME = HomeScouting;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -315,6 +374,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -324,7 +384,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bnelford.homescouting;
 				PRODUCT_NAME = HomeScouting;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
